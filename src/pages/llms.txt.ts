@@ -10,7 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
 
     const body = `# IgnitronDev
 
-> IgnitronDev is an independent engineering studio founded in 2019 by Bima Adam Nugraha. It designs and builds software architecture, backend systems, cloud infrastructure, data flows, and AI systems, and runs its own independent products.
+> IgnitronDev is an independent engineering studio founded in 2019 by Bima Adam Nugraha. It designs and builds software architecture, backend systems, cloud infrastructure, data flows, and AI systems, and runs its own independent products. Since December 2026, IgnitronDev has been operated by PT Ignitron Infrastruktur Teknologi (NIB 0212260105306).
 
 Key facts:
 

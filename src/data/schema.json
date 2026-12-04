@@ -19,6 +19,32 @@
         },
         "ceo": {
           "@id": "https://ignitrondev.space/#bima"
+        },
+        "parentOrganization": {
+          "@id": "https://ignitrondev.space/#company"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://ignitrondev.space/#company",
+        "name": "PT Ignitron Infrastruktur Teknologi",
+        "legalName": "PT Ignitron Infrastruktur Teknologi",
+        "foundingDate": "2026-12-01",
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "NIB",
+          "value": "0212260105306"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Boyolali",
+          "addressCountry": "ID"
+        },
+        "founder": {
+          "@id": "https://ignitrondev.space/#bima"
+        },
+        "brand": {
+          "@id": "https://ignitrondev.space/#organization"
         }
       },
       {
