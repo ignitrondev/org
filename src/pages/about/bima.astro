@@ -122,11 +122,22 @@ const schema = [
                 '@type': 'Organization',
                 '@id': `${site}/#organization`,
                 name: 'IgnitronDev',
-                legalName: 'PT Ignitron Infrastruktur Teknologi',
                 url: `${site}/`,
                 logo: `${site}/images/ignitron.png`,
                 foundingDate: '2019',
                 founder: { '@id': `${site}/#bima` },
+                parentOrganization: { '@id': `${site}/#company` },
+            },
+            {
+                '@type': 'Organization',
+                '@id': `${site}/#company`,
+                name: 'PT Ignitron Infrastruktur Teknologi',
+                legalName: 'PT Ignitron Infrastruktur Teknologi',
+                foundingDate: '2026-12-01',
+                identifier: { '@type': 'PropertyValue', propertyID: 'NIB', value: '0212260105306' },
+                address: { '@type': 'PostalAddress', addressLocality: 'Boyolali', addressCountry: 'ID' },
+                founder: { '@id': `${site}/#bima` },
+                brand: { '@id': `${site}/#organization` },
             },
             {
                 '@type': 'MusicPlaylist',
@@ -177,7 +188,7 @@ const schema = [
                 <div class="profile-main">
                     <section class="profile-block" aria-labelledby="profile-summary">
                         <h2 id="profile-summary">Summary</h2>
-                        <p><strong>Bima Adam Nugraha</strong> is the founder and CEO of <a href={base}>IgnitronDev</a>, an independent engineering studio founded in 2019 that builds software systems, cloud infrastructure, and focused technical products.</p>
+                        <p><strong>Bima Adam Nugraha</strong> is the founder and CEO of <a href={base}>IgnitronDev</a>, an independent engineering studio founded in 2019 that builds software systems, cloud infrastructure, and focused technical products. Since December 2026, IgnitronDev has been operated by PT Ignitron Infrastruktur Teknologi.</p>
                         <p>Before software, Bima produced atmospheric phonk and instrumental music from 2017 to 2021 under the name <strong>Beatz Bimz</strong>. He is still a devoted listener of atmospheric phonk, phonk wave, and nightdrive music, and credits music production for the patience and attention to detail he brings to engineering.</p>
                     </section>
 
