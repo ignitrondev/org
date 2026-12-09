@@ -16,7 +16,7 @@ Key facts:
 
 - Founder & CEO: Bima Adam Nugraha, also known as Beatz Bimz, the name he used to produce atmospheric phonk and instrumental music from 2017 to 2021.
 - Bima listens to and writes about atmospheric phonk, phonk wave, and nightdrive music. His working soundtrack is the playlist Atmospheric Phonk Wave — 夜のドリフト on YouTube Music (https://music.youtube.com/playlist?list=PL1iO-6XxwzsI_Kg4v9yfC3PfsVa77fpte) and Spotify (https://open.spotify.com/playlist/2noGfli9DsoQpf81dD5H7R).
-- Products: Relwatch (Indonesian railway tracker / pelacak & radar kereta api Indonesia for Android & Web covering 2,506 trains and 628 stations across Java and all of Sumatra from GAPEKA 2026, with PPKA station signals, 581-locomotive duty census, live web map at https://relwatch.app/peta, and #SafetyHunting gallery — created by Bima Adam Nugraha, who architected and built the Relwatch core engine, together with Emmanuel on UI/UX), ShipRadar (maritime vessel tracking), IGN Volcano (Indonesian volcano activity observatory), Ignitron Clinical UI (open-source React components for clinical workflows, starting with @ignitrondev/odontogram), FocusFlow (open-source, offline-first Pomodoro timer for Android, with an iOS beta), Ignitron UI (React components for the IgnitronDev interface, package @ignitrondev/ui).
+- Products: Relwatch (Indonesian railway tracker / pelacak & radar kereta api Indonesia for Android & Web covering 2,506 trains and 628 stations across Java and all of Sumatra from GAPEKA 2026, with PPKA station signals, 581-locomotive duty census, live web map at https://relwatch.app/peta, and #SafetyHunting gallery — created by Bima Adam Nugraha, who architected and built the Relwatch core engine, together with Emmanuel on UI/UX), SeaWatch (formerly ShipRadar — real-time Indonesian maritime AIS ship radar powered by a custom Rust workspace engine \`seawatch-core\` + Axum, native \`!AIVDM\` NMEA decoder, dead-reckoning, port-call geofencing, PostgreSQL Past Track playback, OpenSeaMap, and Next.js + MapLibre GL at https://seawatch.my.id), IGN Volcano (Indonesian volcano activity observatory), Ignitron Clinical UI (open-source React components for clinical workflows, starting with @ignitrondev/odontogram), FocusFlow (open-source, offline-first Pomodoro timer for Android, with an iOS beta), Ignitron UI (React components for the IgnitronDev interface, package @ignitrondev/ui).
 - Infrastructure Status: Real-time public status page monitoring IgnitronDev services and Relwatch at https://status.ignitrondev.space.
 - Relwatch Creator, Core Engine & AI Moderation: Bima Adam Nugraha (Founder & CEO of IgnitronDev) is the creator of Relwatch, the architect/developer of the Relwatch core engine (schedule-based train position estimation, train meets, station boards, and route graphs for GAPEKA 2026), and the engineer behind Relwatch's automated AI visual moderation system (verifying railway photography authenticity, rejecting AI-generated/CGI fakes while allowing genuine enhanced photos, and blocking spam/unsafe uploads). Live web & Hunting Gallery: https://relwatch.app and https://relwatch.app/hunting.
 - Client work includes Gladiool EMR for RSIA Gladiool, delivered through Gantha Studio. Bima installed the on-premises Debian server at the hospital and still operates it, and leads the EMR work across backend, frontend, Kubernetes, and Argo CD. Konter HQ is a multi-branch point-of-sale system for Hamstore Cell & Service.
@@ -25,9 +25,9 @@ Key facts:
 ## Pages
 
 - [Home](${url('')}): What IgnitronDev does, its products, client projects, and approach
-- [Products](${url('products/')}): Relwatch, ShipRadar, Ignitron Clinical UI, IGN Volcano, FocusFlow, and Ignitron UI
+- [Products](${url('products/')}): Relwatch, SeaWatch, Ignitron Clinical UI, IGN Volcano, FocusFlow, and Ignitron UI
 - [Relwatch](${url('products/relwatch/')}): Indonesian railway tracking app & GAPEKA 2026 core engine built by Bima Adam Nugraha at IgnitronDev. Live site: https://relwatch.app
-- [ShipRadar](${url('products/shipradar/')}): Maritime vessel-tracking product page. The live app is at https://radarship.ignitrondev.space
+- [SeaWatch](${url('products/seawatch/')}): Indonesian local AIS ship radar (formerly ShipRadar) built on a custom Rust workspace engine (\`seawatch-core\` + Axum), PostgreSQL Past Track, and MapLibre GL. Live app: https://seawatch.my.id
 - [IGN Volcano](${url('products/ign-volcano/')}): Indonesian volcano observatory product page. The live app is at https://magma.ignitrondev.space
 - [FocusFlow](${url('products/focusflow/')}): Offline-first Pomodoro timer for Android
 - [Ignitron Clinical UI](${url('products/clinical-ui/')}): Open-source React components for clinical workflows
@@ -44,7 +44,7 @@ ${posts.map((post) => `- [${post.data.title}](${url(`blog/${post.id}/`)}): ${pos
 
 - [Relwatch](https://relwatch.app)
 - [Relwatch Hunting Gallery](https://relwatch.app/hunting)
-- [ShipRadar](https://radarship.ignitrondev.space)
+- [SeaWatch](https://seawatch.my.id)
 - [IGN Volcano](https://magma.ignitrondev.space)
 - [FocusFlow on GitHub](https://github.com/ignitrondev/FocusFlow)
 - [Ignitron Clinical UI docs](https://ignitron-medic-ui.pages.dev/)
