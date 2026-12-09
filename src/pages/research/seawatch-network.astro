@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import C from '../../components/C.astro';
+import '../../styles.css';
+
+const base = import.meta.env.BASE_URL;
+const title = 'SeaWatch Network | Maritime AIS Research in Indonesia';
+const description = 'Early-stage research by IgnitronDev into passive coastal AIS receivers, local maritime data, and a single-station feasibility pilot in Indonesia.';
+const canonical = new URL(`${base}research/seawatch-network/`, Astro.site).href;
+const home = new URL(base, Astro.site).href;
+const schema = [
+    {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': `${canonical}#page`,
+        url: canonical,
+        name: title,
+        description,
+        inLanguage: 'en',
+        isPartOf: { '@id': `${home}#website` },
+        publisher: { '@id': `${home}#organization` },
+    },
+    {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'IgnitronDev', item: home },
+            { '@type': 'ListItem', position: 2, name: 'SeaWatch Network', item: canonical },
+        ],
+    },
+];
+
+const pilot = [
+    {
+        title: { en: 'Coastal receiver', id: 'Receiver pesisir', zh: '沿海接收站' },
+        body: {
+            en: 'Select one candidate site and confirm what is required to install a passive AIS receiver there.',
+            id: 'Pilih satu calon lokasi dan konfirmasi persyaratan pemasangan receiver AIS pasif di sana.',
+            zh: '选择一个候选地点，并确认安装被动式 AIS 接收设备所需的条件。',
+        },
+    },
+    {
+        title: { en: 'Data processing', id: 'Pemrosesan data', zh: '数据处理' },
+        body: {
+            en: 'Test how vessel messages can reach the SeaWatch Rust engine and become data a partner can use.',
+            id: 'Uji bagaimana pesan AIS kapal bisa diterima engine Rust SeaWatch dan diolah menjadi data yang bisa dipakai mitra.',
+            zh: '测试如何将船舶 AIS 消息传入 SeaWatch 的 Rust 引擎，并处理为合作方可用的数据。',
+        },
+    },
+    {
+        title: { en: 'Coverage and reliability', id: 'Cakupan dan keandalan', zh: '覆盖与可靠性' },
+        body: {
+            en: 'Measure coverage, uptime, data quality, and operating costs before deciding whether to expand.',
+            id: 'Ukur cakupan, uptime, kualitas data, dan biaya operasional sebelum memutuskan perluasan.',
+            zh: '在决定是否扩展前，评估覆盖范围、在线率、数据质量及运营成本。',
+        },
+    },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} schema={schema}>
+    <Navbar />
+    <main class="main-content">
+        <section class="page-hero research-hero">
+            <div class="container">
+                <nav class="sec-kicker" aria-label="Breadcrumb">
+                    <a href={base}>IgnitronDev</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">SeaWatch Network</span>
+                </nav>
+                <h1>SeaWatch Network</h1>
+                <p class="research-deck"><C en="Researching independent maritime data infrastructure in Indonesia." id="Riset infrastruktur data maritim independen di Indonesia." zh="研究印度尼西亚独立海事数据基础设施。" /></p>
+                <p><C en="An early-stage feasibility study for a passive coastal AIS receiver pilot. A station location and deployment schedule are still to be determined." id="Studi kelayakan tahap awal untuk pilot receiver AIS pasif di pesisir. Lokasi stasiun dan jadwal pemasangan masih dalam kajian." zh="面向沿海被动式 AIS 接收试点的早期可行性研究。站点位置与部署时间尚待确定。" /></p>
+                <div class="research-actions">
+                    <a class="btn btn-primary" href="#partnerships"><C en="Discuss a research partnership" id="Diskusikan kemitraan riset" zh="洽谈研究合作" /></a>
+                    <a class="btn btn-outline" href={`${base}products/seawatch/`}><C en="SeaWatch product" id="Produk SeaWatch" zh="SeaWatch 产品" /></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="pilot-title">
+            <div class="container">
+                <div class="sec-head">
+                    <h2 class="sec-title" id="pilot-title"><C en="What the pilot would test" id="Yang akan diuji pada pilot" zh="试点将验证什么" /></h2>
+                    <p class="sec-lede"><C en="The study asks whether receiving AIS messages at a specific coastal site can fill useful gaps in maritime data." id="Riset ini menguji apakah penerimaan pesan AIS di satu lokasi pesisir bisa mengisi celah data maritim yang relevan." zh="本研究将验证在特定沿海地点接收 AIS 消息能否弥补有价值的海事数据缺口。" /></p>
+                </div>
+                <ol class="pilot-grid">
+                    {pilot.map((step) => (
+                        <li>
+                            <h3><C en={step.title.en} id={step.title.id} zh={step.title.zh} /></h3>
+                            <p><C en={step.body.en} id={step.body.id} zh={step.body.zh} /></p>
+                        </li>
+                    ))}
+                </ol>
+            </div>
+        </section>
+
+        <section class="section" id="partnerships" aria-labelledby="partnerships-title">
+            <div class="container">
+                <div class="sec-head partnership-heading">
+                    <h2 class="sec-title" id="partnerships-title"><C en="Research partnerships" id="Kemitraan riset" zh="研究合作" /></h2>
+                    <p class="sec-lede"><C en="We’d like to hear from coastal site hosts, universities, AIS and RF practitioners, and organizations with a need for local maritime data." id="Kami terbuka berdiskusi dengan calon host di pesisir, universitas, praktisi AIS dan RF, serta organisasi yang membutuhkan data maritim lokal." zh="欢迎沿海站点合作方、高校、AIS 与射频从业者，以及有本地海事数据需求的组织联系我们。" /></p>
+                </div>
+                <a class="btn btn-primary" href="mailto:info@ignitrondev.space?subject=SeaWatch%20Network%20research%20partnership"><C en="Email the SeaWatch Network team" id="Email tim SeaWatch Network" zh="联系 SeaWatch Network 团队" /><span class="btn-arrow" aria-hidden="true">→</span></a>
+            </div>
+        </section>
+    </main>
+    <Footer />
+</BaseLayout>
+
+<style>
+    .research-hero .container {
+        position: relative;
+    }
+
+    .research-hero .research-deck {
+        color: var(--text);
+        font-size: clamp(20px, 3vw, 30px);
+        line-height: 1.3;
+    }
+
+    .research-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .pilot-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        padding: 1px;
+        background: var(--line-strong);
+        list-style: none;
+    }
+
+    .pilot-grid li {
+        background: var(--bg-raised);
+        padding: clamp(22px, 3vw, 36px);
+    }
+
+    .pilot-grid h3 {
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .pilot-grid p {
+        color: var(--text-2);
+        line-height: 1.65;
+    }
+
+    .partnership-heading {
+        margin-bottom: 24px;
+    }
+
+    @media (max-width: 720px) {
+        .pilot-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

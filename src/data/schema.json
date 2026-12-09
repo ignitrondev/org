@@ -3,12 +3,21 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://ignitrondev.space/#website",
+        "url": "https://ignitrondev.space/",
+        "name": "IgnitronDev",
+        "publisher": {
+          "@id": "https://ignitrondev.space/#organization"
+        }
+      },
+      {
         "@type": "Organization",
         "@id": "https://ignitrondev.space/#organization",
         "name": "IgnitronDev",
         "url": "https://ignitrondev.space/",
         "logo": "https://ignitrondev.space/images/ignitron.png",
-        "description": "IgnitronDev builds independent technology products and delivers software, infrastructure, and intelligent systems for real-world problems.",
+        "description": "An independent technology infrastructure and engineering company in Indonesia. IgnitronDev develops and operates its own products and builds custom software, cloud infrastructure, and data systems for organizations.",
         "sameAs": [
           "https://github.com/ignitrondev",
           "https://instagram.com/ignitrondev"

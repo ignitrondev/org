@@ -13,12 +13,12 @@ const base = import.meta.env.BASE_URL;
         </a>
 
         <div class="nav-links" id="navLinks">
-            <a href={`${base}#systems`}><C en="Practice" id="Praktik" zh="实践" /></a>
-            <a href={`${base}products/`}><C en="Work" id="Karya" zh="作品" /></a>
-            <a href={`${base}#clients`}><C en="Clients" id="Klien" zh="客户" /></a>
-            <a href={`${base}#approach`}><C en="About" id="Tentang" zh="关于" /></a>
+            <a href={`${base}products/`}><C en="Products" id="Produk" zh="产品" /></a>
+            <a href={`${base}#systems`}><C en="Engineering" id="Engineering" zh="工程" /></a>
+            <a href={`${base}#clients`}><C en="Client Solutions" id="Solusi Klien" zh="客户方案" /></a>
+            <a href={`${base}research/seawatch-network/`}><C en="R&D" id="Riset" zh="研发" /></a>
+            <a href={`${base}#approach`}><C en="Company" id="Perusahaan" zh="公司" /></a>
             <a href={`${base}blog/`}><C en="Blog" id="Blog" zh="博客" /></a>
-            <a href={`${base}foundry/`}><C en="Clinical UI" id="Clinical UI" zh="临床 UI" /></a>
         </div>
 
         <div class="nav-actions">
@@ -39,7 +39,7 @@ const base = import.meta.env.BASE_URL;
     const toggle = document.getElementById('navToggle');
     const links = document.getElementById('navLinks');
     const mobileNav = window.matchMedia('(max-width: 980px)');
-    const sectionIds = ['systems', 'work', 'clients', 'approach'];
+    const sectionIds = ['products', 'systems', 'clients', 'approach'];
 
     function isHome() {
         const path = location.pathname.replace(/\/+$/, '') || '/';
@@ -73,7 +73,8 @@ const base = import.meta.env.BASE_URL;
             const linkPath = url.pathname.replace(/\/+$/, '') || '/';
             const active = url.hash
                 ? isHome() && url.hash === `#${section}`
-                : linkPath !== '/' && (path === linkPath || path.startsWith(`${linkPath}/`));
+                : (isHome() && section === 'products' && linkPath === '/products')
+                    || (linkPath !== '/' && (path === linkPath || path.startsWith(`${linkPath}/`)));
             link.classList.toggle('is-current', active);
             if (active) link.setAttribute('aria-current', 'true');
             else link.removeAttribute('aria-current');
