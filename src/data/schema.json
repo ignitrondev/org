@@ -87,13 +87,15 @@
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://ignitrondev.space/#shipradar",
-        "name": "ShipRadar",
-        "url": "https://ignitrondev.space/products/shipradar/",
-        "sameAs": "https://radarship.ignitrondev.space",
-        "applicationCategory": "BusinessApplication",
+        "@id": "https://ignitrondev.space/#seawatch",
+        "name": "SeaWatch",
+        "alternateName": "ShipRadar",
+        "url": "https://ignitrondev.space/products/seawatch/",
+        "sameAs": "https://seawatch.my.id",
+        "applicationCategory": "NavigationApplication",
         "operatingSystem": "Web",
-        "description": "A maritime vessel-tracking platform for monitoring ships, routes, and fleet activity.",
+        "isAccessibleForFree": true,
+        "description": "Real-time Indonesian maritime AIS ship radar (formerly ShipRadar) powered by a custom Rust workspace engine (seawatch-core + Axum), native !AIVDM NMEA decoder, dead-reckoning, port-call geofencing, PostgreSQL Past Track playback, and MapLibre GL.",
         "creator": {
           "@id": "https://ignitrondev.space/#organization"
         }

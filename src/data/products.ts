@@ -28,26 +28,46 @@ export type Product = {
 
 export const products: Product[] = [
     {
-        slug: 'shipradar',
-        name: 'ShipRadar',
+        slug: 'seawatch',
+        name: 'SeaWatch',
         index: '01',
-        eyebrow: 'Maritime software',
+        eyebrow: 'Maritime AIS radar',
         status: 'live',
         statusLabel: 'Live',
         summary: {
-            en: 'A maritime vessel-tracking platform for monitoring ships, routes, and fleet activity through a focused operational interface.',
-            id: 'Platform pelacakan kapal untuk memantau kapal, rute, dan aktivitas armada melalui interface operasional yang terfokus.',
-            zh: '面向船舶、航线与船队活动监控的海事追踪平台，提供专注的运营界面。',
+            en: 'A real-time Indonesian maritime AIS radar (formerly ShipRadar) powered by a custom Rust workspace engine (seawatch-core + Axum), PostgreSQL Past Track playback, OpenSeaMap, and 14 regional AIS receiver zones.',
+            id: 'Radar AIS maritim Indonesia real-time (sebelumnya ShipRadar) berbasis engine Rust mandiri (seawatch-core + Axum), PostgreSQL Past Track playback, OpenSeaMap, dan 14 zona receiver AIS Nusantara.',
+            zh: '面向印度尼西亚海域的实时 AIS 船舶雷达平台（原 ShipRadar），基于自研 Rust 引擎（seawatch-core + Axum）、PostgreSQL 历史轨迹回放与 OpenSeaMap 构建。',
         },
-        tags: ['Vessel tracking', 'AIS data', 'Fleet operations'],
+        tags: ['Rust Engine', 'AIS Radar', 'PostgreSQL', 'MapLibre', 'Indonesia'],
         links: [
             {
-                href: 'https://radarship.ignitrondev.space',
+                href: 'https://seawatch.my.id',
                 external: true,
-                label: { en: 'Visit ShipRadar', id: 'Kunjungi ShipRadar', zh: '访问 ShipRadar' },
+                label: { en: 'Open SeaWatch', id: 'Buka SeaWatch', zh: '打开 SeaWatch' },
+            },
+            {
+                href: 'https://github.com/ignitrondev/SeaWatch',
+                external: true,
+                label: { en: 'GitHub', id: 'GitHub', zh: 'GitHub' },
             },
         ],
-        schemaId: 'https://ignitrondev.space/#shipradar',
+        schemaId: 'https://ignitrondev.space/#seawatch',
+        seoKeywords: 'SeaWatch, Local Indonesian AIS, Ship Radar Indonesia, Rust AIS Engine, seawatch-core, PT Ignitron Infrastruktur Teknologi',
+        faqs: [
+            {
+                question: {
+                    en: 'What technology powers SeaWatch?',
+                    id: 'Teknologi apa yang digunakan SeaWatch?',
+                    zh: 'SeaWatch 使用什么技术栈？',
+                },
+                answer: {
+                    en: 'SeaWatch runs on a custom Rust workspace engine (seawatch-core + Axum) featuring a native !AIVDM NMEA decoder, dead-reckoning, port-call geofencing, PostgreSQL for persistent Past Track history, and a Next.js + MapLibre GL frontend.',
+                    id: 'SeaWatch ditenagai engine Rust mandiri (seawatch-core + Axum) dengan decoder NMEA !AIVDM native, dead-reckoning, geofencing port-call, PostgreSQL untuk riwayat Past Track, serta frontend Next.js + MapLibre GL.',
+                    zh: 'SeaWatch 基于自研 Rust 引擎（seawatch-core + Axum），内置原生 !AIVDM NMEA 解码器、航位推算、港口地理围栏、PostgreSQL 历史轨迹存储及 Next.js + MapLibre GL 前端。',
+                },
+            },
+        ],
     },
     {
         slug: 'clinical-ui',
