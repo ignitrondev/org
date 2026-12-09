@@ -1,20 +1,22 @@
 ---
 import C from '../C.astro';
 import HeroLogo3D from '../HeroLogo3D';
+import { products } from '../../data/products';
 
 const base = import.meta.env.BASE_URL;
+const liveProducts = String(products.filter((product) => product.status === 'live').length).padStart(2, '0');
 ---
 
 <section class="hero" id="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-grid">
         <div class="hero-copy">
-            <p class="hero-kicker"><span class="status-dot"></span><C en="Independent engineering studio" id="Studio engineering independen" zh="独立工程工作室" /><span class="hero-kicker-sep">/</span><span>EST. 2019</span></p>
+            <p class="hero-kicker"><span class="status-dot"></span><C en="Technology infrastructure & engineering" id="Infrastruktur teknologi & engineering" zh="技术基础设施与工程" /><span class="hero-kicker-sep">/</span><span>EST. 2019</span></p>
             <h1><C en="Systems that" id="Sistem yang" zh="经得起考验的" /><br /><span class="hero-title-quiet"><C en="hold up." id="tahan uji." zh="系统。" /></span></h1>
-            <p class="hero-sub"><C en="IgnitronDev designs and builds the technical foundations behind useful software: architecture, backend systems, cloud infrastructure, data flows, and AI systems that can be understood and operated." id="IgnitronDev merancang dan membangun fondasi teknis di balik software yang berguna: arsitektur, sistem backend, infrastruktur cloud, aliran data, dan sistem AI yang dapat dipahami serta dioperasikan." zh="IgnitronDev 设计并构建实用软件背后的技术基础：架构、后端系统、云基础设施、数据流和可理解、可运营的 AI 系统。" /></p>
+            <p class="hero-sub"><C en="We build and operate technology products in Indonesia, from railway position estimates to maritime AIS monitoring. We also design custom software, cloud infrastructure, and data systems for organizations." id="Kami membangun dan mengoperasikan produk teknologi di Indonesia, dari estimasi posisi kereta hingga pemantauan AIS maritim. Kami juga merancang software kustom, infrastruktur cloud, dan sistem data untuk organisasi." zh="我们在印度尼西亚开发并运营技术产品，涵盖列车位置估算和海事 AIS 监测，并为组织设计定制软件、云基础设施和数据系统。" /></p>
             <div class="hero-cta">
-                <a href={`${base}products/`} class="btn btn-primary btn-lg"><C en="See the work" id="Lihat karya kami" zh="查看作品" /><span class="btn-arrow" aria-hidden="true">→</span></a>
-                <a href="mailto:info@ignitrondev.space?subject=Hello%20IgnitronDev" class="btn btn-outline btn-lg"><C en="Start a conversation" id="Mulai percakapan" zh="开始交流" /></a>
+                <a href={`${base}#products`} class="btn btn-primary btn-lg"><C en="Explore products" id="Lihat produk" zh="探索产品" /><span class="btn-arrow" aria-hidden="true">→</span></a>
+                <a href={`${base}#contact`} class="btn btn-outline btn-lg"><C en="Work with us" id="Kerja sama" zh="联系我们" /></a>
             </div>
         </div>
 
@@ -29,9 +31,8 @@ const base = import.meta.env.BASE_URL;
     <div class="container">
         <dl class="hero-stats">
             <div><dt><C en="Founded" id="Berdiri" zh="成立" /></dt><dd>2019</dd></div>
-            <div><dt><C en="Live products" id="Produk aktif" zh="上线产品" /></dt><dd>02</dd></div>
+            <div><dt><C en="Live products" id="Produk aktif" zh="上线产品" /></dt><dd>{liveProducts}</dd></div>
             <div><dt><C en="Client systems" id="Sistem klien" zh="客户系统" /></dt><dd>07</dd></div>
-            <div><dt><C en="Open-source packages" id="Paket open-source" zh="开源包" /></dt><dd>01</dd></div>
         </dl>
     </div>
 </section>
@@ -143,7 +144,7 @@ const base = import.meta.env.BASE_URL;
     /* Stats */
     .hero-stats {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         margin-top: 88px;
         border-top: 1px solid var(--line);
     }
@@ -198,20 +199,11 @@ const base = import.meta.env.BASE_URL;
         }
 
         .hero-stats {
-            grid-template-columns: 1fr 1fr;
             margin-top: 64px;
         }
 
         .hero-stats div {
             padding: 22px 16px 24px;
-        }
-
-        .hero-stats div:nth-child(2n) {
-            border-right: 1px solid var(--line);
-        }
-
-        .hero-stats div:nth-child(-n + 2) {
-            border-bottom: 1px solid var(--line);
         }
 
         .hero-stats dd {

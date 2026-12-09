@@ -20,6 +20,7 @@ interface Props {
 const { product } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const pageURL = new URL(`${base}products/${product.slug}/`, Astro.site).href;
+const title = product.seoTitle ?? `${product.name} — IgnitronDev`;
 const others = products.filter((item) => item.slug !== product.slug);
 
 const schema: object[] = [
@@ -28,10 +29,10 @@ const schema: object[] = [
         '@type': 'WebPage',
         '@id': `${pageURL}#page`,
         url: pageURL,
-        name: `${product.name} — IgnitronDev`,
+        name: title,
         description: product.summary.en,
         about: { '@id': product.schemaId },
-        isPartOf: { '@id': 'https://ignitrondev.space/#organization' },
+        isPartOf: { '@id': 'https://ignitrondev.space/#website' },
     },
     ...(product.faqs?.length
         ? [
@@ -41,10 +42,10 @@ const schema: object[] = [
                   '@id': `${pageURL}#faq`,
                   mainEntity: product.faqs.map((faq) => ({
                       '@type': 'Question',
-                      name: faq.question.id,
+                      name: faq.question.en,
                       acceptedAnswer: {
                           '@type': 'Answer',
-                          text: faq.answer.id,
+                          text: faq.answer.en,
                       },
                   })),
               },
@@ -54,7 +55,8 @@ const schema: object[] = [
 ---
 
 <BaseLayout
-    title={`${product.name} — IgnitronDev`}
+    title={title}
+    canonical={pageURL}
     description={product.summary.en}
     keywords={product.seoKeywords ?? `${product.name}, IgnitronDev, ${product.tags.join(', ')}`}
     schema={schema}

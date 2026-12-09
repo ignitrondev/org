@@ -1,0 +1,19 @@
+---
+const target = new URL(`${import.meta.env.BASE_URL}products/seawatch/`, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>ShipRadar is now SeaWatch | IgnitronDev</title>
+        <link rel="canonical" href={target} />
+        <meta http-equiv="refresh" content={`0; url=${target}`} />
+    </head>
+    <body>
+        <main>
+            <h1>ShipRadar is now SeaWatch</h1>
+            <p><a href={target}>Open the SeaWatch product page</a></p>
+        </main>
+    </body>
+</html>

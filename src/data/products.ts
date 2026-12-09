@@ -22,6 +22,7 @@ export type Product = {
     tags: string[];
     links: ProductLink[];
     schemaId: string;
+    seoTitle?: string;
     seoKeywords?: string;
     faqs?: ProductFaq[];
 };
@@ -35,8 +36,8 @@ export const products: Product[] = [
         status: 'live',
         statusLabel: 'Live',
         summary: {
-            en: 'A real-time Indonesian maritime AIS radar (formerly ShipRadar) powered by a custom Rust workspace engine (seawatch-core + Axum), PostgreSQL Past Track playback, OpenSeaMap, and 14 regional AIS receiver zones.',
-            id: 'Radar AIS maritim Indonesia real-time (sebelumnya ShipRadar) berbasis engine Rust mandiri (seawatch-core + Axum), PostgreSQL Past Track playback, OpenSeaMap, dan 14 zona receiver AIS Nusantara.',
+            en: 'A real-time Indonesian maritime AIS radar (formerly ShipRadar) powered by a custom Rust workspace engine (seawatch-core + Axum), PostgreSQL Past Track playback, OpenSeaMap, and regional AIS coverage.',
+            id: 'Radar AIS maritim Indonesia real-time (sebelumnya ShipRadar) berbasis engine Rust mandiri (seawatch-core + Axum), PostgreSQL Past Track playback, OpenSeaMap, dan cakupan AIS regional.',
             zh: '面向印度尼西亚海域的实时 AIS 船舶雷达平台（原 ShipRadar），基于自研 Rust 引擎（seawatch-core + Axum）、PostgreSQL 历史轨迹回放与 OpenSeaMap 构建。',
         },
         tags: ['Rust Engine', 'AIS Radar', 'PostgreSQL', 'MapLibre', 'Indonesia'],
@@ -47,12 +48,17 @@ export const products: Product[] = [
                 label: { en: 'Open SeaWatch', id: 'Buka SeaWatch', zh: '打开 SeaWatch' },
             },
             {
+                href: '/research/seawatch-network/',
+                label: { en: 'SeaWatch Network research', id: 'Riset SeaWatch Network', zh: 'SeaWatch Network 研究' },
+            },
+            {
                 href: 'https://github.com/ignitrondev/SeaWatch',
                 external: true,
                 label: { en: 'GitHub', id: 'GitHub', zh: 'GitHub' },
             },
         ],
         schemaId: 'https://ignitrondev.space/#seawatch',
+        seoTitle: 'SeaWatch | Indonesian Maritime AIS Ship Radar',
         seoKeywords: 'SeaWatch, Local Indonesian AIS, Ship Radar Indonesia, Rust AIS Engine, seawatch-core, PT Ignitron Infrastruktur Teknologi',
         faqs: [
             {
@@ -162,6 +168,7 @@ export const products: Product[] = [
             zh: '由 IgnitronDev 打造的独立印度尼西亚铁路追踪应用（Android & Web）与摄影社区，基于 GAPEKA 2026 时刻表估算爪哇与苏门答腊全境 2,506 列火车及 628 座车站的实时位置，支持实时网页地图、PPKA 车站信号模拟、581 台机车值乘普查、会车预测与车站看板。由 Bima Adam Nugraha 负责核心引擎与工程研发，Emmanuel 负责 UI/UX 设计。',
         },
         tags: ['GAPEKA 2026', 'Pelacak Kereta Api', 'Core Engine', 'PPKA Signals', 'Android & Web', 'Hunting Gallery'],
+        seoTitle: 'RelWatch | Indonesian Train Position Estimates and GAPEKA 2026',
         seoKeywords:
             'Relwatch, pelacak kereta api Indonesia, radar kereta api Indonesia, lacak kereta api live, peta kereta api Indonesia, pembuat Relwatch, siapa pembuat Relwatch, pembuat engine core Relwatch, Bima Adam Nugraha, IgnitronDev, GAPEKA 2026, dinasan lokomotif, galeri hunting kereta',
         links: [

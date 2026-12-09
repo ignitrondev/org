@@ -2,37 +2,32 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { products } from '../data/products';
 
-// Generated at build time so every blog post is listed under the live domain.
+// Only content with a known revision date receives lastmod.
 export const GET: APIRoute = async ({ site }) => {
     const base = import.meta.env.BASE_URL;
     const url = (path: string) => new URL(`${base}${path}`, site).href;
-    const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-    const latestPost = posts[0]?.data.updated ?? posts[0]?.data.date ?? new Date();
-    const buildDate = new Date();
+    const posts = await getCollection('blog');
+    const paths = [
+        '',
+        'products/',
+        ...products.map((product) => `products/${product.slug}/`),
+        'research/seawatch-network/',
+        'foundry/',
+        'about/bima/',
+        'blog/',
+    ];
 
     const entries = [
-        { loc: url(''), lastmod: buildDate, priority: '1.0' },
-        { loc: url('blog/'), lastmod: latestPost, priority: '0.9' },
-        { loc: url('products/'), lastmod: buildDate, priority: '0.9' },
-        ...products.map((product) => ({ loc: url(`products/${product.slug}/`), lastmod: buildDate, priority: '0.8' })),
-        { loc: url('foundry/'), lastmod: buildDate, priority: '0.8' },
-        { loc: url('about/bima/'), lastmod: buildDate, priority: '0.8' },
-        ...posts.map((post) => ({
-            loc: url(`blog/${post.id}/`),
-            lastmod: post.data.updated ?? post.data.date,
-            priority: '0.7',
-        })),
+        ...paths.map((path) => `    <url><loc>${url(path)}</loc></url>`),
+        ...posts.map((post) => `    <url>
+        <loc>${url(`blog/${post.id}/`)}</loc>
+        <lastmod>${(post.data.updated ?? post.data.date).toISOString()}</lastmod>
+    </url>`),
     ];
 
     const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${entries
-    .map((entry) => `    <url>
-        <loc>${entry.loc}</loc>
-        <lastmod>${entry.lastmod.toISOString()}</lastmod>
-        <priority>${entry.priority}</priority>
-    </url>`)
-    .join('\n')}
+${entries.join('\n')}
 </urlset>
 `;
 
