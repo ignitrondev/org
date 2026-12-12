@@ -5,28 +5,48 @@ import Footer from '../components/Footer.astro';
 import HeroSection from '../components/home/HeroSection.astro';
 import FeaturedProducts from '../components/home/FeaturedProducts.astro';
 import EngineeringPractice from '../components/home/EngineeringPractice.astro';
-import ClientProjects from '../components/home/ClientProjects.astro';
 import AboutStudio from '../components/home/AboutStudio.astro';
 import '../styles.css';
-import fs from 'node:fs';
-import path from 'node:path';
+import { products, founder, organization } from '../data/schema.json';
+import { services } from '../data/services';
 
-const schemaPath = path.join(process.cwd(), 'src/data/schema.json');
-const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf-8'));
+const schema = [{
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'WebPage',
+            '@id': organization.url + '#page',
+            url: organization.url,
+            name: 'IgnitronDev | Software Engineering & Infrastructure Solutions',
+            isPartOf: { '@id': organization.url + '#website' },
+            mainEntity: { '@id': organization['@id'] },
+            mentions: products.map(product => ({ '@id': product['@id'] })),
+        },
+        founder,
+        ...products,
+        ...services.map(({ title, body }) => ({
+            '@type': 'Service',
+            name: title.en,
+            alternateName: title.id,
+            description: body.en,
+            provider: { '@id': organization['@id'] },
+            url: organization.url + '#services',
+        })),
+    ],
+}];
 ---
 
 <BaseLayout
-    title="IgnitronDev | Engineering & Technology Infrastructure"
-    description="IgnitronDev builds and operates Indonesian technology products, custom software, cloud infrastructure, and data systems. Explore RelWatch, SeaWatch, and our maritime research."
-    keywords="IgnitronDev, software architecture, backend systems, cloud infrastructure, DevOps, observability, data infrastructure, AI infrastructure"
+    title="IgnitronDev | Software Engineering & Infrastructure Solutions"
+    description="IgnitronDev is the brand of PT Ignitron Infrastruktur Teknologi, an Indonesian company providing software engineering, managed infrastructure, DevOps and R&D."
+    keywords="IgnitronDev, PT Ignitron Infrastruktur Teknologi, software engineering, managed IT infrastructure, DevOps, cloud engineering, infrastructure security"
     schema={schema}
 >
     <Navbar />
-    <main class="main-content">
+    <main id="main" class="main-content">
         <HeroSection />
-        <FeaturedProducts />
         <EngineeringPractice />
-        <ClientProjects />
+        <FeaturedProducts />
         <AboutStudio />
     </main>
     <Footer />

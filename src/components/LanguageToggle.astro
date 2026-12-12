@@ -1,12 +1,13 @@
 ---
 import { langLabels } from '../i18n/index';
 
+const initialLang = /^\/profil\/?$/.test(Astro.url.pathname) ? 'id' : 'en';
 const shortLabels: Record<string, string> = { en: 'EN', id: 'ID', zh: '中文' };
 ---
 
 <div class="lang-toggle" role="group" aria-label="Language">
     {Object.entries(langLabels).map(([code, label]) => (
-        <button type="button" class={`lang-btn ${code === 'en' ? 'active' : ''}`} data-lang={code} aria-label={label}>{shortLabels[code] ?? code.toUpperCase()}</button>
+        <button type="button" class={`lang-btn ${code === initialLang ? 'active' : ''}`} data-lang={code} aria-label={label}>{shortLabels[code] ?? code.toUpperCase()}</button>
     ))}
 </div>
 
@@ -15,7 +16,7 @@ const shortLabels: Record<string, string> = { en: 'EN', id: 'ID', zh: '中文' }
     const STORAGE_KEY = 'ignitron-lang';
 
     function getLang(): string {
-        return localStorage.getItem(STORAGE_KEY) || 'en';
+        return localStorage.getItem(STORAGE_KEY) || document.documentElement.lang;
     }
 
     function setLang(lang: string) {
@@ -27,9 +28,11 @@ const shortLabels: Record<string, string> = { en: 'EN', id: 'ID', zh: '中文' }
     }
 
     function updateUI(lang: string) {
-        // Update toggle buttons
+        document.documentElement.lang = lang;
         document.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            const active = btn.getAttribute('data-lang') === lang;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', String(active));
         });
 
         // Update all elements with data-i18n attributes.

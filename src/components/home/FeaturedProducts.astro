@@ -7,7 +7,7 @@ const featured = [
     {
         slug: 'relwatch',
         name: 'RelWatch',
-        category: { en: 'Railway', id: 'Perkeretaapian', zh: '铁路' },
+        category: { en: 'Indonesian Railway Tracking', id: 'Perkeretaapian', zh: '铁路' },
         summary: {
             en: 'An Indonesian railway map that estimates train positions from the GAPEKA 2026 timetable and rail geometry.',
             id: 'Peta perkeretaapian Indonesia yang mengestimasi posisi kereta dari jadwal GAPEKA 2026 dan geometri rel.',
@@ -15,23 +15,23 @@ const featured = [
         },
     },
     {
+        slug: 'orbiters',
+        name: 'Orbiters',
+        category: { en: 'Music Application', id: 'Aplikasi Musik', zh: '音乐应用' },
+        summary: {
+            en: 'A music app by IgnitronDev. Find out how to reach the team about access to Orbiters.',
+            id: 'Aplikasi musik dari IgnitronDev. Lihat cara menghubungi tim kami untuk akses Orbiters.',
+            zh: 'IgnitronDev 开发的音乐应用。了解如何联系团队咨询 Orbiters 的使用方式。',
+        },
+    },
+    {
         slug: 'seawatch',
         name: 'SeaWatch',
-        category: { en: 'Maritime', id: 'Maritim', zh: '海事' },
+        category: { en: 'Maritime Tracking', id: 'Maritim', zh: '海事' },
         summary: {
             en: 'An Indonesian maritime AIS map with vessel tracking and past voyages, powered by a custom Rust engine.',
             id: 'Peta AIS maritim Indonesia untuk melacak kapal dan melihat riwayat perjalanan dengan engine Rust.',
             zh: '由自研 Rust 引擎驱动的印度尼西亚海事 AIS 地图，提供船舶跟踪与历史航迹。',
-        },
-    },
-    {
-        slug: 'ign-volcano',
-        name: 'IGN Volcano',
-        category: { en: 'Volcano monitoring', id: 'Pemantauan gunung api', zh: '火山监测' },
-        summary: {
-            en: 'An observatory for Indonesia’s volcanic activity, current alert levels, and local weather.',
-            id: 'Observatorium aktivitas gunung api di Indonesia dengan status terkini dan cuaca setempat.',
-            zh: '汇集印度尼西亚火山活动、当前警戒等级与当地天气的观测平台。',
         },
     },
 ];
@@ -40,15 +40,18 @@ const featured = [
 <section class="section" id="products" aria-labelledby="featured-products-title">
     <div class="container">
         <div class="sec-head">
-            <h2 class="sec-title" id="featured-products-title"><C en="Products we operate" id="Produk yang kami operasikan" zh="我们运营的产品" /></h2>
-            <p class="sec-lede"><C en="Our products turn Indonesian transport and geographic data into maps people can use." id="Produk kami mengolah data transportasi dan geografi Indonesia menjadi peta yang bisa digunakan." zh="我们的产品将印度尼西亚的交通与地理数据转化为实用地图。" /></p>
+            <div>
+                <p class="sec-kicker"><b>[02]</b>IgnitronDev</p>
+                <h2 class="sec-title" id="featured-products-title"><C en="Our products" id="Produk kami" zh="我们的产品" /></h2>
+            </div>
+            <p class="sec-lede"><C en="Explore our own applications for rail travel, music, and maritime tracking." id="Jelajahi aplikasi kami untuk perjalanan kereta, musik, dan pelacakan kapal." zh="探索我们自主开发的铁路出行、音乐与船舶跟踪应用。" /></p>
         </div>
         <ul class="featured-grid">
             {featured.map((product) => (
                 <li>
                     <a href={`${base}${productPath(product.slug).slice(1)}`}>
-                        <C class="category" en={product.category.en} id={product.category.id} zh={product.category.zh} />
-                        <h3>{product.name}</h3>
+                        <span class="category"><C en={product.category.en} id={product.category.id} zh={product.category.zh} /></span>
+                        <h3>{product.name} <span aria-hidden="true">→</span></h3>
                         <p><C en={product.summary.en} id={product.summary.id} zh={product.summary.zh} /></p>
                     </a>
                 </li>
@@ -56,18 +59,12 @@ const featured = [
         </ul>
         <a class="btn btn-outline products-link" href={`${base}products/`}><C en="All IgnitronDev products" id="Semua produk IgnitronDev" zh="所有 IgnitronDev 产品" /><span class="btn-arrow" aria-hidden="true">→</span></a>
 
-        <aside class="research-callout" aria-labelledby="research-callout-title">
-            <div>
-                <p class="sec-kicker"><C en="Early-stage research" id="Riset tahap awal" zh="早期研究" /></p>
-                <h3 id="research-callout-title">SeaWatch Network</h3>
-                <p><C en="We’re studying how a coastal AIS receiver pilot could improve access to local maritime data in Indonesia." id="Kami sedang mengkaji bagaimana pilot receiver AIS pesisir bisa memperluas akses ke data maritim lokal di Indonesia." zh="我们正在研究沿海 AIS 接收试点如何改善印度尼西亚本地海事数据的获取。" /></p>
-            </div>
-            <a class="btn btn-primary" href={`${base}research/seawatch-network/`}><C en="Explore SeaWatch research" id="Lihat riset SeaWatch" zh="了解 SeaWatch 研究" /><span class="btn-arrow" aria-hidden="true">→</span></a>
-        </aside>
     </div>
 </section>
 
 <style>
+    #products { background: var(--bg-raised); }
+    h3 span { float: right; color: var(--accent); font-weight: 400; }
     .featured-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -81,13 +78,18 @@ const featured = [
         display: block;
         min-height: 100%;
         padding: clamp(22px, 3vw, 36px);
-        background: var(--bg-raised);
+        background: var(--surface);
         transition: background var(--transition-fast);
     }
 
     .featured-grid a:hover,
     .featured-grid a:focus-visible {
         background: var(--bg);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        h3 span { transition: transform var(--transition-base); }
+        a:is(:hover, :focus-visible) h3 span { transform: translateX(5px); }
     }
 
     .category {
@@ -108,8 +110,7 @@ const featured = [
         line-height: 1.65;
     }
 
-    a p,
-    .research-callout p:last-child {
+    a p {
         margin-top: 10px;
     }
 
@@ -117,28 +118,10 @@ const featured = [
         margin-top: 22px;
     }
 
-    .research-callout {
-        display: flex;
-        justify-content: space-between;
-        align-items: end;
-        gap: 24px;
-        margin-top: clamp(48px, 8vw, 100px);
-        border-block: 1px solid var(--line-strong);
-        padding-block: clamp(24px, 4vw, 42px);
-    }
-
-    .research-callout .btn {
-        flex-shrink: 0;
-    }
-
     @media (max-width: 720px) {
         .featured-grid {
             grid-template-columns: 1fr;
         }
 
-        .research-callout {
-            align-items: start;
-            flex-direction: column;
-        }
     }
 </style>

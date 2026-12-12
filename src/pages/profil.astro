@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import C from '../components/C.astro';
+import { organization, founder, website } from '../data/schema.json';
+import { services } from '../data/services';
+import '../styles.css';
+
+const title = 'PT Ignitron Infrastruktur Teknologi | Profil IgnitronDev';
+const description = 'IgnitronDev adalah merek PT Ignitron Infrastruktur Teknologi di Boyolali, Indonesia. Kenali pendiri, layanan TI, produk, dan kontak bisnis perusahaan.';
+const url = new URL('/profil/', Astro.site).href;
+const schema = [{
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': url + '#page',
+    url, name: title, description,
+    inLanguage: 'id',
+    isPartOf: { '@id': website['@id'] },
+    mainEntity: { '@id': organization['@id'] },
+    mentions: founder,
+}];
+---
+
+<BaseLayout lang="id" title={title} description={description} schema={schema}>
+    <Navbar />
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <p class="sec-kicker">IgnitronDev</p>
+                <h1>{organization.legalName}</h1>
+                <p><C
+                    id="IgnitronDev adalah merek PT Ignitron Infrastruktur Teknologi, perusahaan teknologi independen di Boyolali, Indonesia. Kami mengembangkan perangkat lunak, mengelola infrastruktur TI, dan melakukan riset serta pengembangan teknologi."
+                    en="IgnitronDev is the brand of PT Ignitron Infrastruktur Teknologi, an independent technology company in Boyolali, Indonesia. We develop software, manage IT infrastructure, and conduct technology research and development."
+                    zh="IgnitronDev 是印度尼西亚博约拉利独立科技公司 PT Ignitron Infrastruktur Teknologi 旗下的品牌。我们开发软件、管理 IT 基础设施并开展技术研发。"
+                /></p>
+            </div>
+        </section>
+        <div class="container container-sm profile">
+            <h2><C id="Siapa pendiri IgnitronDev?" en="Who founded IgnitronDev?" zh="谁创立了 IgnitronDev？" /></h2>
+            <p>
+                <a href="/about/bima/">{founder.name}</a>
+                <C id="adalah pendiri dan CEO IgnitronDev. IgnitronDev bermula pada 2019. PT Ignitron Infrastruktur Teknologi berdiri pada Desember 2026."
+                   en="is the founder and CEO of IgnitronDev. The brand began in 2019. PT Ignitron Infrastruktur Teknologi was established in December 2026."
+                   zh="是 IgnitronDev 的创始人兼首席执行官。品牌始于 2019 年，PT Ignitron Infrastruktur Teknologi 成立于 2026 年 12 月。" />
+            </p>
+            <p>NIB {organization.identifier.value} · <a href="/#company"><C id="Visi dan misi" en="Vision and mission" zh="愿景与使命" /></a></p>
+            <h2><C id="Apa saja layanan IgnitronDev?" en="What services does IgnitronDev offer?" zh="IgnitronDev 提供哪些服务？" /></h2>
+            <dl>
+                {services.map(({title, body}) => (
+                    <div>
+                        <dt><C {...title} /></dt>
+                        <dd><C {...body} /></dd>
+                    </div>
+                ))}
+            </dl>
+            <h2><C id="Apa saja produk IgnitronDev?" en="What products does IgnitronDev develop?" zh="IgnitronDev 开发哪些产品？" /></h2>
+            <ul>
+                <li><a href="/products/relwatch/">RelWatch</a> — <C id="Estimasi posisi kereta api Indonesia berdasarkan jadwal dan geometri rel." en="Indonesian train position estimates based on timetables and rail geometry." zh="根据时刻表和轨道几何数据估算印度尼西亚列车位置。" /></li>
+                <li><a href="/products/orbiters/">Orbiters</a> — <C id="Aplikasi musik." en="Music application." zh="音乐应用。" /></li>
+                <li><a href="/products/seawatch/">SeaWatch</a> — <C id="Pelacakan kapal menggunakan data AIS." en="Vessel tracking using AIS data." zh="基于 AIS 数据的船舶追踪。" /></li>
+            </ul>
+            <p><a href="/products/"><C id="Semua produk" en="All products" zh="全部产品" /> →</a></p>
+            <h2><C id="Bagaimana cara menghubungi IgnitronDev?" en="How can I contact IgnitronDev?" zh="如何联系 IgnitronDev？" /></h2>
+            <p><C id="Untuk kerja sama bisnis dan pertanyaan layanan, kirim email ke" en="For business and service inquiries, email" zh="商务合作与服务咨询请发邮件至" /> <a href={`mailto:${organization.email}`}>{organization.email}</a>.</p>
+        </div>
+    </main>
+    <Footer />
+</BaseLayout>
+
+<style>
+    .profile { padding-block: 32px; line-height: 1.75; color: var(--text-2); }
+    h2 { color: var(--text); margin: 48px 0 18px; font-size: clamp(24px, 3vw, 34px); font-weight: 600; line-height: 1.2; letter-spacing: -.035em; }
+    .profile p, li { margin-block: 12px; }
+    dl div { padding-block: 16px; border-top: 1px solid var(--line-strong); }
+    dt { color: var(--text); font-weight: 600; }
+    .profile a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+</style>

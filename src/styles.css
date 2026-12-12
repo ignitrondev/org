@@ -13,6 +13,8 @@
    ============================================ */
 
 :root {
+    color-scheme: dark;
+    --on-accent: #111;
     /* Canvas */
     --bg: #08080a;
     --bg-raised: #0d0d10;
@@ -27,7 +29,7 @@
     /* Text */
     --text: #ededef;
     --text-2: #a1a1aa;
-    --text-3: #71717a;
+    --text-3: #92929c;
     --text-4: #4b4b53;
 
     /* Accent — ignition amber */
@@ -101,6 +103,29 @@
     --sidebar-ring: oklch(0.708 0 0);
 }
 
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #fafafa;
+    --bg-raised: #f1f2f4;
+    --surface: #fff;
+    --surface-2: #e8e9ed;
+    --line: rgb(17 18 25 / 8%);
+    --line-strong: rgb(17 18 25 / 18%);
+    --line-bright: rgb(17 18 25 / 36%);
+    --text: #111216;
+    --text-2: #464954;
+    --text-3: #595e6b;
+    --text-4: #646977;
+    --accent: #a34a00;
+    --accent-strong: #893900;
+    --accent-soft: rgb(192 87 0 / 8%);
+    --accent-line: rgb(176 79 0 / 40%);
+    --on-accent: #fff;
+    --ok: #117545;
+    --matrix-green: #117545;
+    --neon-purple: #6742bb;
+}
+
 /* ============================================
    RESET & BASE
    ============================================ */
@@ -150,7 +175,7 @@ footer,
 
 ::selection {
     background: var(--accent);
-    color: #111;
+    color: var(--on-accent);
 }
 
 a {
@@ -168,7 +193,7 @@ img {
 }
 
 :focus-visible {
-    outline: 1px solid var(--accent);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
 
@@ -309,7 +334,7 @@ img {
 .btn-primary:hover:not(:disabled) {
     background: var(--accent);
     border-color: var(--accent);
-    color: #111;
+    color: var(--on-accent);
 }
 
 .btn-outline,
@@ -322,7 +347,7 @@ img {
 .btn-outline:hover:not(:disabled),
 .btn-ghost:hover:not(:disabled) {
     border-color: var(--line-bright);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--line);
 }
 
 .btn-secondary {

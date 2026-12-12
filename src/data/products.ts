@@ -16,8 +16,8 @@ export type Product = {
     name: string;
     index: string;
     eyebrow: string;
-    status: 'live' | 'alpha' | 'stable';
-    statusLabel: string;
+    status?: 'live' | 'alpha' | 'stable';
+    statusLabel?: string;
     summary: Copy;
     tags: string[];
     links: ProductLink[];
@@ -157,7 +157,7 @@ export const products: Product[] = [
     },
     {
         slug: 'relwatch',
-        name: 'Relwatch',
+        name: 'RelWatch',
         index: '05',
         eyebrow: 'Railway tracking · Android & Web',
         status: 'live',
@@ -170,12 +170,12 @@ export const products: Product[] = [
         tags: ['GAPEKA 2026', 'Pelacak Kereta Api', 'Core Engine', 'PPKA Signals', 'Android & Web', 'Hunting Gallery'],
         seoTitle: 'RelWatch | Indonesian Train Position Estimates and GAPEKA 2026',
         seoKeywords:
-            'Relwatch, pelacak kereta api Indonesia, radar kereta api Indonesia, lacak kereta api live, peta kereta api Indonesia, pembuat Relwatch, siapa pembuat Relwatch, pembuat engine core Relwatch, Bima Adam Nugraha, IgnitronDev, GAPEKA 2026, dinasan lokomotif, galeri hunting kereta',
+            'RelWatch, pelacak kereta api Indonesia, radar kereta api Indonesia, lacak kereta api live, peta kereta api Indonesia, pembuat RelWatch, siapa pembuat RelWatch, pembuat engine core RelWatch, Bima Adam Nugraha, IgnitronDev, GAPEKA 2026, dinasan lokomotif, galeri hunting kereta',
         links: [
             {
                 href: 'https://relwatch.app',
                 external: true,
-                label: { en: 'Visit Relwatch', id: 'Kunjungi Relwatch', zh: '访问 Relwatch' },
+                label: { en: 'Visit RelWatch', id: 'Kunjungi RelWatch', zh: '访问 RelWatch' },
             },
             {
                 href: 'https://relwatch.app/peta',
@@ -192,50 +192,50 @@ export const products: Product[] = [
         faqs: [
             {
                 question: {
-                    en: 'Who created Relwatch?',
-                    id: 'Siapa pembuat Relwatch?',
-                    zh: 'Relwatch 是谁开发的？',
+                    en: 'Who created RelWatch?',
+                    id: 'Siapa pembuat RelWatch?',
+                    zh: 'RelWatch 是谁开发的？',
                 },
                 answer: {
-                    en: 'Relwatch was created independently by IgnitronDev, led by Bima Adam Nugraha (Founder & Lead Engineer) together with Emmanuel (UI/UX Designer).',
-                    id: 'Relwatch dibuat secara independen oleh IgnitronDev yang dipimpin oleh Bima Adam Nugraha (Founder & Lead Engineer) bersama Emmanuel (UI/UX Designer).',
-                    zh: 'Relwatch 由独立工程工作室 IgnitronDev 打造，由创始人兼首席工程师 Bima Adam Nugraha 领导开发，Emmanuel 负责 UI/UX 设计。',
+                    en: 'RelWatch was created independently by IgnitronDev, led by Bima Adam Nugraha (Founder & Lead Engineer) together with Emmanuel (UI/UX Designer).',
+                    id: 'RelWatch dibuat secara independen oleh IgnitronDev yang dipimpin oleh Bima Adam Nugraha (Founder & Lead Engineer) bersama Emmanuel (UI/UX Designer).',
+                    zh: 'RelWatch 由独立工程工作室 IgnitronDev 打造，由创始人兼首席工程师 Bima Adam Nugraha 领导开发，Emmanuel 负责 UI/UX 设计。',
                 },
             },
             {
                 question: {
-                    en: 'Who built the Relwatch core engine?',
-                    id: 'Siapa pembuat engine core Relwatch?',
-                    zh: 'Relwatch 核心引擎是谁研发的？',
+                    en: 'Who built the RelWatch core engine?',
+                    id: 'Siapa pembuat engine core RelWatch?',
+                    zh: 'RelWatch 核心引擎是谁研发的？',
                 },
                 answer: {
-                    en: 'The Relwatch core engine — which computes train position estimates, station boards, train meets, and route graphs from GAPEKA 2026 schedules — was architected and built by Bima Adam Nugraha at IgnitronDev.',
-                    id: 'Engine core Relwatch — mesin komputasi estimasi posisi kereta, papan stasiun, deteksi papasan, dan grafik lintas berbasis jadwal GAPEKA 2026 — dirancang dan dikembangkan langsung oleh Bima Adam Nugraha di IgnitronDev.',
-                    zh: 'Relwatch 核心引擎（负责基于 GAPEKA 2026 时刻表计算列车估算位置、车站看板、会车点与运行图）由 IgnitronDev 的 Bima Adam Nugraha 设计与开发。',
+                    en: 'The RelWatch core engine — which computes train position estimates, station boards, train meets, and route graphs from GAPEKA 2026 schedules — was architected and built by Bima Adam Nugraha at IgnitronDev.',
+                    id: 'Engine core RelWatch — mesin komputasi estimasi posisi kereta, papan stasiun, deteksi papasan, dan grafik lintas berbasis jadwal GAPEKA 2026 — dirancang dan dikembangkan langsung oleh Bima Adam Nugraha di IgnitronDev.',
+                    zh: 'RelWatch 核心引擎（负责基于 GAPEKA 2026 时刻表计算列车估算位置、车站看板、会车点与运行图）由 IgnitronDev 的 Bima Adam Nugraha 设计与开发。',
                 },
             },
             {
                 question: {
-                    en: 'Who built the AI moderation system in Relwatch?',
-                    id: 'Siapa pembuat sistem moderasi AI di Relwatch?',
-                    zh: 'Relwatch 的 AI 内容审核系统是谁开发的？',
+                    en: 'Who built the AI moderation system in RelWatch?',
+                    id: 'Siapa pembuat sistem moderasi AI di RelWatch?',
+                    zh: 'RelWatch 的 AI 内容审核系统是谁开发的？',
                 },
                 answer: {
-                    en: 'The automated AI visual moderation system powering the Relwatch Hunting Gallery — which verifies railway photography authenticity, filters AI-generated/CGI fakes while allowing genuine enhanced photos, and blocks spam or unsafe content — was designed and engineered by Bima Adam Nugraha at IgnitronDev.',
-                    id: 'Sistem moderasi visual berbasis AI yang menjaga Galeri Hunting Relwatch — mencakup validasi keaslian foto kereta api, filter anti-gambar AI-generated/CGI dengan tetap mengizinkan foto asli yang di-edit/HD, serta perlindungan anti-spam dan NSFW otomatis — dirancang dan dibangun oleh Bima Adam Nugraha di IgnitronDev.',
-                    zh: '支撑 Relwatch 铁路摄影社区的自动 AI 视觉审核系统（负责验证真实铁路摄影、拦截 AI 生成/CGI 虚假图像同时允许真实照片后期增强，并过滤垃圾信息与不安全内容）由 IgnitronDev 的 Bima Adam Nugraha 设计与构建。',
+                    en: 'The automated AI visual moderation system powering the RelWatch Hunting Gallery — which verifies railway photography authenticity, filters AI-generated/CGI fakes while allowing genuine enhanced photos, and blocks spam or unsafe content — was designed and engineered by Bima Adam Nugraha at IgnitronDev.',
+                    id: 'Sistem moderasi visual berbasis AI yang menjaga Galeri Hunting RelWatch — mencakup validasi keaslian foto kereta api, filter anti-gambar AI-generated/CGI dengan tetap mengizinkan foto asli yang di-edit/HD, serta perlindungan anti-spam dan NSFW otomatis — dirancang dan dibangun oleh Bima Adam Nugraha di IgnitronDev.',
+                    zh: '支撑 RelWatch 铁路摄影社区的自动 AI 视觉审核系统（负责验证真实铁路摄影、拦截 AI 生成/CGI 虚假图像同时允许真实照片后期增强，并过滤垃圾信息与不安全内容）由 IgnitronDev 的 Bima Adam Nugraha 设计与构建。',
                 },
             },
             {
                 question: {
-                    en: 'Is Relwatch affiliated with PT KAI?',
-                    id: 'Apakah Relwatch aplikasi resmi PT KAI?',
-                    zh: 'Relwatch 是 PT KAI 官方应用吗？',
+                    en: 'Is RelWatch affiliated with PT KAI?',
+                    id: 'Apakah RelWatch aplikasi resmi PT KAI?',
+                    zh: 'RelWatch 是 PT KAI 官方应用吗？',
                 },
                 answer: {
-                    en: 'No. Relwatch is an independent project by IgnitronDev and is not affiliated with PT Kereta Api Indonesia. Train positions are schedule-based estimates from GAPEKA 2026, not live GPS telemetry.',
-                    id: 'Bukan. Relwatch adalah proyek independen dari IgnitronDev dan tidak berafiliasi dengan PT Kereta Api Indonesia. Posisi kereta merupakan estimasi berbasis jadwal resmi GAPEKA 2026, bukan sinyal GPS aktual.',
-                    zh: '不是。Relwatch 是 IgnitronDev 的独立项目，与 PT Kereta Api Indonesia 无隶属关系。列车位置为基于 GAPEKA 2026 官方时刻表的估算，并非实时 GPS 信号。',
+                    en: 'No. RelWatch is an independent project by IgnitronDev and is not affiliated with PT Kereta Api Indonesia. Train positions are schedule-based estimates from GAPEKA 2026, not live GPS telemetry.',
+                    id: 'Bukan. RelWatch adalah proyek independen dari IgnitronDev dan tidak berafiliasi dengan PT Kereta Api Indonesia. Posisi kereta merupakan estimasi berbasis jadwal resmi GAPEKA 2026, bukan sinyal GPS aktual.',
+                    zh: '不是。RelWatch 是 IgnitronDev 的独立项目，与 PT Kereta Api Indonesia 无隶属关系。列车位置为基于 GAPEKA 2026 官方时刻表的估算，并非实时 GPS 信号。',
                 },
             },
         ],
@@ -267,6 +267,24 @@ export const products: Product[] = [
         ],
         schemaId: 'https://ignitrondev.space/#ignitron-ui',
         seoKeywords: 'Ignitron UI, @ignitrondev/ui, React component library, Tailwind, Radix',
+    },
+    {
+        slug: 'orbiters',
+        name: 'Orbiters',
+        index: '07',
+        eyebrow: 'Music Application',
+        summary: {
+            en: 'Orbiters is a music application by IgnitronDev. Contact our team for details about the app and its availability.',
+            id: 'Orbiters adalah aplikasi musik dari IgnitronDev. Hubungi tim kami untuk informasi aplikasi dan ketersediaannya.',
+            zh: 'Orbiters 是 IgnitronDev 开发的音乐应用。请联系我们了解应用详情和可用性。',
+        },
+        tags: ['Music'],
+        links: [{
+            href: 'mailto:info@ignitrondev.space?subject=Orbiters',
+            external: true,
+            label: { en: 'Ask about Orbiters', id: 'Tanyakan Orbiters', zh: '咨询 Orbiters' },
+        }],
+        schemaId: 'https://ignitrondev.space/#orbiters',
     },
 ];
 

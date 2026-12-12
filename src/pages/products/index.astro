@@ -16,8 +16,8 @@ const schema = [
         '@id': `${pageURL}#page`,
         url: pageURL,
         name: 'Products — IgnitronDev',
-        description: 'Independent products and open-source building blocks from IgnitronDev: SeaWatch, Relwatch, Ignitron Clinical UI, IGN Volcano, FocusFlow, and Ignitron UI.',
-        isPartOf: { '@id': 'https://ignitrondev.space/#organization' },
+        description: 'Independent products and open-source building blocks from IgnitronDev: RelWatch, Orbiters, SeaWatch, Ignitron Clinical UI, IGN Volcano, FocusFlow, and Ignitron UI.',
+        isPartOf: { '@id': 'https://ignitrondev.space/#website' },
         mainEntity: {
             '@type': 'ItemList',
             itemListElement: products.map((product, position) => ({
@@ -33,9 +33,9 @@ const schema = [
 
 <BaseLayout
     title="Products — IgnitronDev"
-    description="Independent products and open-source building blocks from IgnitronDev: SeaWatch, Relwatch, Ignitron Clinical UI, IGN Volcano, FocusFlow, and Ignitron UI."
-    keywords="IgnitronDev products, SeaWatch, Relwatch, IGN Volcano, FocusFlow, Ignitron Clinical UI, Ignitron UI, @ignitrondev/ui"
-    schema={[schema]}
+    description="Independent products and open-source building blocks from IgnitronDev: RelWatch, Orbiters, SeaWatch, Ignitron Clinical UI, IGN Volcano, FocusFlow, and Ignitron UI."
+    keywords="IgnitronDev products, RelWatch, Orbiters, SeaWatch, IGN Volcano, FocusFlow, Ignitron Clinical UI, Ignitron UI, @ignitrondev/ui"
+    schema={schema}
 >
     <Navbar />
     <main class="main-content">
@@ -57,7 +57,7 @@ const schema = [
                                 <span class="product-index-copy">
                                     <span class="product-index-meta">
                                         <span>{product.eyebrow}</span>
-                                        <span class:list={['work-status', { live: product.status !== 'alpha' }]}><i></i>{product.statusLabel}</span>
+                                        {product.statusLabel && <span class:list={['work-status', { live: product.status !== 'alpha' }]}><i></i>{product.statusLabel}</span>}
                                     </span>
                                     <strong>{product.name}</strong>
                                     <C en={product.summary.en} id={product.summary.id} zh={product.summary.zh} />

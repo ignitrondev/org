@@ -13,6 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
         ...products.map((product) => `products/${product.slug}/`),
         'research/seawatch-network/',
         'foundry/',
+        'profil/',
         'about/bima/',
         'blog/',
     ];

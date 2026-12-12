@@ -8,6 +8,7 @@ interface Props {
 }
 
 const { tag: Tag = 'span', en, id, zh, class: className } = Astro.props;
+const initialLang = /^\/profil\/?$/.test(Astro.url.pathname) ? 'id' : 'en';
 ---
 
 <Tag
@@ -16,4 +17,4 @@ const { tag: Tag = 'span', en, id, zh, class: className } = Astro.props;
     data-t-en={en}
     data-t-id={id}
     data-t-zh={zh}
->{en}</Tag>
+>{initialLang === 'id' ? id : en}</Tag>

@@ -14,9 +14,9 @@ Every product starts with a realization. For **IgnitronDev**, it was that softwa
 
 I started IgnitronDev with a background in music production, producing atmospheric phonk and instrumental music under the name **Beatz Bimz** from 2017 to 2021. The discipline, creativity, and technical meticulousness required in music production translated directly into software engineering.
 
-We began by taking on custom web development projects, but the real turning point came when I worked on an **Electronic Medical Record (EMR) system for RSIA Gladiool**, delivered through Gantha Studio.
+We began by taking on custom web development projects, but the real turning point came when I worked on an **Electronic Medical Record (EMR) system**.
 
-## The RSIA Gladiool Project
+## Working on an EMR
 
 Building an EMR demands absolute data security, high availability, and an interface that healthcare professionals can use under real pressure.
 
@@ -36,6 +36,6 @@ Today, IgnitronDev operates three independent products:
 
 - **IgnitronDev Router** — a unified AI gateway that routes requests to leading models through one API key, with usage metering, billing, and spend controls.
 - **ShipRadar** — a maritime vessel-tracking platform for monitoring ships, routes, and fleet activity.
-- **Ignitron Clinical UI** — an open-source library of React components for difficult clinical workflows, born directly from what we learned building the RSIA Gladiool EMR.
+- **Ignitron Clinical UI** — an open-source library of React components for difficult clinical workflows, born directly from what we learned working on electronic medical records.
 
 Each product serves its own users, solves a specific problem, and follows its own roadmap. It's been an incredible journey — and we're just getting started.

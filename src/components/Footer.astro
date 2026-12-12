@@ -7,12 +7,12 @@ const base = import.meta.env.BASE_URL;
     <div class="container">
         <div class="cta-card corners">
             <div class="cta-copy">
-                <p class="sec-kicker"><b>[05]</b><C en="Contact" id="Kontak" zh="联系" /></p>
+                <p class="sec-kicker"><b>[04]</b><C en="Business inquiry" id="Kerja sama bisnis" zh="商务咨询" /></p>
                 <h2 class="cta-title"><C en="Work with IgnitronDev." id="Kerja sama dengan IgnitronDev." zh="与 IgnitronDev 合作。" /></h2>
-                <p class="cta-subtitle"><C en="Talk to us about a software or infrastructure project, or explore a research partnership with SeaWatch Network." id="Diskusikan proyek software atau infrastruktur bersama kami, atau lihat peluang kemitraan riset SeaWatch Network." zh="欢迎与我们讨论软件或基础设施项目，也可探索 SeaWatch Network 的研究合作。" /></p>
+                <p class="cta-subtitle"><C en="We welcome inquiries from companies, hospitals, institutions, and small businesses. Tell us about your current systems, the problem you want to solve, and your timeline." id="Kami menerima permintaan dari perusahaan, rumah sakit, institusi, dan UMKM. Ceritakan sistem yang Anda gunakan, kendala yang ingin diatasi, dan target waktunya." zh="欢迎企业、医院、机构及中小微企业联系我们。请介绍现有系统、需要解决的问题以及预期时间。" /></p>
             </div>
             <div class="cta-actions">
-                <a href="mailto:info@ignitrondev.space?subject=Hello%20IgnitronDev" class="cta-mail">
+                <a href="mailto:info@ignitrondev.space?subject=Business%20Inquiry" class="cta-mail">
                     <span class="cta-mail-label"><C en="Start a conversation" id="Mulai percakapan" zh="开始交流" /></span>
                     <span class="cta-mail-address">info@ignitrondev.space<span aria-hidden="true">→</span></span>
                 </a>
@@ -30,14 +30,15 @@ const base = import.meta.env.BASE_URL;
                     <span class="footer-logo-mark"><img src={`${base}images/ignitron-mark.png`} alt="" width="24" height="24" /></span>
                     <span>Ignitron<span>Dev</span></span>
                 </a>
-                <p class="footer-desc"><C en="An independent technology infrastructure and engineering company in Indonesia." id="Perusahaan infrastruktur teknologi dan engineering independen di Indonesia." zh="印度尼西亚独立技术基础设施与工程公司。" /></p>
-                <p class="footer-legal"><C en="IgnitronDev started in 2019 as an independent engineering studio. Since December 2026, it has been operated by PT Ignitron Infrastruktur Teknologi." id="IgnitronDev dimulai pada 2019 sebagai studio engineering independen. Sejak Desember 2026, dikelola oleh PT Ignitron Infrastruktur Teknologi." zh="IgnitronDev 于 2019 年作为独立工程工作室起步，自 2026 年 12 月起由 PT Ignitron Infrastruktur Teknologi 运营。" /></p>
+                <p class="footer-desc"><C en="Software engineering and infrastructure solutions." id="Rekayasa perangkat lunak dan solusi infrastruktur." zh="软件工程与基础设施解决方案。" /></p>
+                <p class="footer-legal">PT Ignitron Infrastruktur Teknologi</p>
             </div>
             <div class="footer-links">
                 <h4><C en="Work" id="Karya" zh="作品" /></h4>
                 <ul>
                     <li><a href={`${base}products/`}>Products</a></li>
-                    <li><a href={`${base}products/relwatch/`}>Relwatch</a></li>
+                    <li><a href={`${base}products/relwatch/`}>RelWatch</a></li>
+                    <li><a href={`${base}products/orbiters/`}>Orbiters</a></li>
                     <li><a href={`${base}products/seawatch/`}>SeaWatch</a></li>
                     <li><a href={`${base}products/ign-volcano/`}>IGN Volcano</a></li>
                     <li><a href={`${base}products/focusflow/`}>FocusFlow</a></li>
@@ -50,7 +51,7 @@ const base = import.meta.env.BASE_URL;
             <div class="footer-links">
                 <h4><C en="Resources" id="Sumber daya" zh="资源" /></h4>
                 <ul>
-                    <li><a href={`${base}#approach`}><C en="About IgnitronDev" id="Tentang IgnitronDev" zh="关于 IgnitronDev" /></a></li>
+                    <li><a href={`${base}profil/`}><C en="About IgnitronDev" id="Tentang IgnitronDev" zh="关于 IgnitronDev" /></a></li>
                     <li><a href={`${base}about/bima/`}><C en="About the founder" id="Tentang founder" zh="关于创始人" /></a></li>
                     <li><a href={`${base}research/seawatch-network/`}>SeaWatch Network R&D</a></li>
                     <li><a href={`${base}foundry/`}><C en="Clinical UI catalog" id="Katalog Clinical UI" zh="临床 UI 目录" /></a></li>
@@ -126,7 +127,7 @@ const base = import.meta.env.BASE_URL;
 
     .cta-mail:hover {
         background: var(--accent);
-        color: #111;
+        color: var(--on-accent);
     }
 
     .cta-mail-label {
@@ -241,16 +242,22 @@ const base = import.meta.env.BASE_URL;
     }
 
     .footer-wordmark {
-        margin: 8px 0 -0.2em;
-        color: transparent;
-        -webkit-text-stroke: 1px var(--line-strong);
-        font-size: clamp(40px, 14vw, 180px);
+        margin: clamp(24px, 4vw, 56px) 0 0;
+        height: .54em;
+        color: #fff;
+        text-shadow: 0 0 .04em #fff9, 0 0 .15em #fffc, 0 0 .42em #fff5;
+        font-size: min(12.2vw, 148px);
         font-weight: 700;
         line-height: 0.8;
         letter-spacing: -0.06em;
         text-align: center;
         white-space: nowrap;
         user-select: none;
+    }
+
+    :global([data-theme="light"]) .footer-wordmark {
+        color: #141416;
+        text-shadow: 0 -.02em .05em #0003, 0 0 .16em #0004;
     }
 
     @media (max-width: 1000px) {
@@ -265,7 +272,11 @@ const base = import.meta.env.BASE_URL;
     }
 
     @media (max-width: 640px) {
+        .cta-mail { padding: 16px 12px; }
+        .cta-mail-address { font-size: clamp(15px, 4.5vw, 18px); }
+        .cta-actions .btn { padding-inline: 8px; white-space: normal; }
         .cta-card {
+            grid-template-columns: minmax(0, 1fr);
             padding: 32px 20px;
             gap: 32px;
         }

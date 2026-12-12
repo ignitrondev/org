@@ -1,5 +1,8 @@
 ---
+import { organization, website } from '../data/schema.json';
+
 export interface Props {
+    lang?: 'en' | 'id' | 'zh';
     title: string;
     description: string;
     keywords?: string;
@@ -12,9 +15,10 @@ export interface Props {
 }
 
 const {
+    lang = 'en',
     title,
     description,
-    keywords = 'IgnitronDev, Bima Adam Nugraha, Founder CEO, software engineering studio Indonesia, cloud infrastructure, Linux server engineering, Relwatch, pelacak kereta api Indonesia, radar kereta api Indonesia, GAPEKA 2026, sistem EMR rumah sakit, POS multi-cabang',
+    keywords = 'IgnitronDev, PT Ignitron Infrastruktur Teknologi, software engineering, managed IT infrastructure, Indonesia',
     canonical,
     schema = [],
     robots = 'index, follow',
@@ -29,16 +33,9 @@ const ogImageURL = new URL(`${base}${ogImage.replace(/^\//, '')}`, Astro.site).h
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
     <meta charset="UTF-8" />
-    <script is:inline>
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.documentElement.classList.add('hero-intro');
-            // Never leave the hero hidden if the animation script fails to load.
-            setTimeout(() => document.documentElement.classList.remove('hero-intro'), 3000);
-        }
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
 
@@ -47,6 +44,14 @@ const ogImageURL = new URL(`${base}${ogImage.replace(/^\//, '')}`, Astro.site).h
     <meta name="author" content="Bima Adam Nugraha, Founder & CEO of IgnitronDev" />
     <meta name="robots" content={robots} />
     <meta name="theme-color" content="#08080a" />
+    <script is:inline>
+        try {
+            if (localStorage.getItem('ignitron-theme') === 'light') {
+                document.documentElement.dataset.theme = 'light';
+                document.querySelector('meta[name="theme-color"]').content = '#fafafa';
+            }
+        } catch { /* Storage may be disabled. */ }
+    </script>
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Open Graph -->
@@ -57,14 +62,14 @@ const ogImageURL = new URL(`${base}${ogImage.replace(/^\//, '')}`, Astro.site).h
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:site_name" content="IgnitronDev" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={{ en: 'en_US', id: 'id_ID', zh: 'zh_CN' }[lang]} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
-    <meta name="twitter:creator" content="@xiaobima__" />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href={`${base}favicon.ico`} />
@@ -72,15 +77,14 @@ const ogImageURL = new URL(`${base}${ogImage.replace(/^\//, '')}`, Astro.site).h
     <link rel="icon" type="image/png" sizes="16x16" href={`${base}images/favicon-16x16.png`} />
     <link rel="apple-touch-icon" sizes="180x180" href={`${base}images/apple-touch-icon.png`} />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
     <link rel="sitemap" type="application/xml" href={`${base}sitemap.xml`} />
     <slot name="head" />
 
     <!-- Schema JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [website, organization],
+    })} />
     {schema.map((s) => (
         <script type="application/ld+json" set:html={JSON.stringify(s)} />
     ))}

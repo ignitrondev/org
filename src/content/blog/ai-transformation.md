@@ -12,7 +12,7 @@ Over the last few years, Artificial Intelligence has transitioned from a buzzwor
 
 ## Moving Beyond the Hype
 
-When we first started building the EMR system for **RSIA Gladiool**, our primary focus was on stability and scalability via **Kubernetes** and **ArgoCD**. However, as the data volume grew, it became evident that manual data entry and analysis were becoming bottlenecks.
+When we first started building an EMR system, our primary focus was on stability and scalability via **Kubernetes** and **ArgoCD**. However, as the data volume grew, it became evident that manual data entry and analysis were becoming bottlenecks.
 
 We started small: integrating simple predictive models to estimate patient wait times and automating inventory restocking alerts in the pharmacy module.
 

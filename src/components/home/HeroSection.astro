@@ -1,46 +1,35 @@
 ---
 import C from '../C.astro';
 import HeroLogo3D from '../HeroLogo3D';
-import { products } from '../../data/products';
-
-const base = import.meta.env.BASE_URL;
-const liveProducts = String(products.filter((product) => product.status === 'live').length).padStart(2, '0');
 ---
 
 <section class="hero" id="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-grid">
         <div class="hero-copy">
-            <p class="hero-kicker"><span class="status-dot"></span><C en="Technology infrastructure & engineering" id="Infrastruktur teknologi & engineering" zh="技术基础设施与工程" /><span class="hero-kicker-sep">/</span><span>EST. 2019</span></p>
-            <h1><C en="Systems that" id="Sistem yang" zh="经得起考验的" /><br /><span class="hero-title-quiet"><C en="hold up." id="tahan uji." zh="系统。" /></span></h1>
-            <p class="hero-sub"><C en="We build and operate technology products in Indonesia, from railway position estimates to maritime AIS monitoring. We also design custom software, cloud infrastructure, and data systems for organizations." id="Kami membangun dan mengoperasikan produk teknologi di Indonesia, dari estimasi posisi kereta hingga pemantauan AIS maritim. Kami juga merancang software kustom, infrastruktur cloud, dan sistem data untuk organisasi." zh="我们在印度尼西亚开发并运营技术产品，涵盖列车位置估算和海事 AIS 监测，并为组织设计定制软件、云基础设施和数据系统。" /></p>
+            <p class="hero-kicker"><C en="Software Engineering & Infrastructure Solutions Company" id="Perusahaan Rekayasa Perangkat Lunak & Solusi Infrastruktur" zh="软件工程与基础设施解决方案公司" /></p>
+            <h1><C en="Engineering Software." id="Membangun Software." zh="开发软件。" /> <br /><span class="hero-title-quiet"><C en="Powering Infrastructure." id="Mengelola Infrastruktur." zh="驱动基础设施。" /></span></h1>
+            <p class="hero-sub"><C en="We build reliable software, manage critical infrastructure, and develop innovative technology solutions." id="Kami membangun perangkat lunak yang andal, mengelola infrastruktur kritis, dan mengembangkan solusi teknologi inovatif." zh="我们构建可靠的软件，管理关键基础设施，开发创新技术解决方案。" /></p>
             <div class="hero-cta">
-                <a href={`${base}#products`} class="btn btn-primary btn-lg"><C en="Explore products" id="Lihat produk" zh="探索产品" /><span class="btn-arrow" aria-hidden="true">→</span></a>
-                <a href={`${base}#contact`} class="btn btn-outline btn-lg"><C en="Work with us" id="Kerja sama" zh="联系我们" /></a>
+                <a href={`#services`} class="btn btn-primary btn-lg"><C en="Explore Services" id="Jelajahi Layanan" zh="了解服务" /><span class="btn-arrow" aria-hidden="true">→</span></a>
+                <a href={`#contact`} class="btn btn-outline btn-lg"><C en="Contact Us" id="Hubungi Kami" zh="联系我们" /></a>
             </div>
         </div>
 
         <div class="hero-visual" aria-hidden="true">
             <img class="hero-visual-fallback" src="/images/ignitron-mark.png" alt="" width="160" height="160" />
             <div class="hero-logo-3d">
-                <HeroLogo3D client:visible />
+                <HeroLogo3D client:media="(prefers-reduced-motion: no-preference)" />
             </div>
         </div>
     </div>
 
-    <div class="container">
-        <dl class="hero-stats">
-            <div><dt><C en="Founded" id="Berdiri" zh="成立" /></dt><dd>2019</dd></div>
-            <div><dt><C en="Live products" id="Produk aktif" zh="上线产品" /></dt><dd>{liveProducts}</dd></div>
-            <div><dt><C en="Client systems" id="Sistem klien" zh="客户系统" /></dt><dd>07</dd></div>
-        </dl>
-    </div>
 </section>
 
 <style>
     .hero {
         position: relative;
-        padding: calc(var(--nav-height) + 88px) 0 0;
+        padding: calc(var(--nav-height) + 64px) 0 64px;
         border-bottom: 1px solid var(--line);
         overflow: hidden;
     }
@@ -55,23 +44,16 @@ const liveProducts = String(products.filter((product) => product.status === 'liv
         mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
     }
 
-    :global(.hero-intro) .hero-copy > *,
-    :global(.hero-intro) .hero-visual,
-    :global(.hero-intro) .hero-stats > div {
-        opacity: 0;
-    }
-
     .hero-grid {
         position: relative;
         display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: 64px;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.95fr);
+        gap: 20px;
         align-items: center;
     }
 
     .hero-kicker {
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
         gap: 10px;
         color: var(--text-2);
@@ -80,20 +62,24 @@ const liveProducts = String(products.filter((product) => product.status === 'liv
         text-transform: uppercase;
     }
 
-    .hero-kicker-sep {
-        color: var(--text-4);
+    .hero-kicker::before {
+        content: "";
+        width: 28px;
+        flex: none;
+        height: 2px;
+        background: var(--accent);
     }
 
     .hero h1 {
         margin: 28px 0 0;
-        font-size: clamp(52px, 7vw, 96px);
+        font-size: clamp(44px, 5.35vw, 66px);
         font-weight: 600;
-        line-height: 0.95;
+        line-height: 1.06;
         letter-spacing: -0.06em;
     }
 
     .hero-title-quiet {
-        color: var(--text-3);
+        color: var(--text-2);
     }
 
     .hero-sub {
@@ -113,7 +99,7 @@ const liveProducts = String(products.filter((product) => product.status === 'liv
     /* 3D logo: no frame, just the mark and its contact shadow */
     .hero-visual {
         position: relative;
-        height: 520px;
+        height: min(41vw, 520px);
     }
 
     .hero-visual-fallback {
@@ -141,97 +127,25 @@ const liveProducts = String(products.filter((product) => product.status === 'liv
         height: 100% !important;
     }
 
-    /* Stats */
-    .hero-stats {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        margin-top: 88px;
-        border-top: 1px solid var(--line);
+    .hero-visual:not(:has([data-ready="true"])) .hero-visual-fallback {
+        display: block;
     }
 
-    .hero-stats div {
-        padding: 28px 24px 32px;
-        border-left: 1px solid var(--line);
+    @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; }
+        .hero-visual { height: clamp(240px, 68vw, 370px); }
+        .hero h1 { font-size: clamp(38px, 8.6vw, 68px); }
     }
 
-    .hero-stats div:last-child {
-        border-right: 1px solid var(--line);
-    }
-
-    .hero-stats dt {
-        color: var(--text-3);
-        font: 500 10px/1.4 var(--font-mono);
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-    }
-
-    .hero-stats dd {
-        margin-top: 14px;
-        font-size: 40px;
-        font-weight: 500;
-        line-height: 1;
-        letter-spacing: -0.04em;
-        font-variant-numeric: tabular-nums;
-    }
-
-    @media (max-width: 1000px) {
-        .hero-grid {
-            grid-template-columns: 1fr;
-            gap: 56px;
-        }
-
-        .hero-visual {
-            height: 400px;
-        }
-    }
-
-    @media (max-width: 768px) {
-        .hero {
-            padding-top: calc(var(--nav-height) + 56px);
-        }
-
-        .hero h1 {
-            font-size: clamp(46px, 13vw, 64px);
-        }
-
-        .hero-visual {
-            height: 340px;
-        }
-
-        .hero-stats {
-            margin-top: 64px;
-        }
-
-        .hero-stats div {
-            padding: 22px 16px 24px;
-        }
-
-        .hero-stats dd {
-            font-size: 32px;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .hero h1 {
-            font-size: clamp(40px, 12.5vw, 52px);
-        }
-
-        .hero-cta .btn {
-            width: 100%;
-        }
-
-        .hero-visual {
-            height: 300px;
-        }
+    @media (max-width: 560px) {
+        .hero { padding: calc(var(--nav-height) + 56px) 0 60px; }
+        .hero h1 { font-size: 12vw; }
+        .hero-kicker { font-size: 10px; }
+        .hero-cta .btn { flex: 1 1 auto; padding-inline: 14px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .hero-logo-3d {
-            display: none;
-        }
-
-        .hero-visual-fallback {
-            display: block;
-        }
+        .hero-logo-3d { display: none; }
+        .hero-visual .hero-visual-fallback { display: block; }
     }
 </style>

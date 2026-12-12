@@ -15,7 +15,7 @@ const facts = [
     { label: 'Name', value: 'Bima Adam Nugraha' },
     { label: 'Also known as', value: 'Beatz Bimz (music producer name)' },
     { label: 'Role', value: 'Founder & CEO, IgnitronDev' },
-    { label: 'Company founded', value: '2019' },
+    { label: 'Brand established', value: '2019' },
     { label: 'Music years', value: 'Beatz Bimz, 2017–2021' },
     { label: 'Music genres', value: 'Atmospheric phonk, phonk wave, nightdrive' },
     { label: 'Engineering focus', value: 'Software architecture, backend systems, cloud infrastructure, Kubernetes' },
@@ -23,21 +23,15 @@ const facts = [
 
 const work = [
     {
-        name: 'Gladiool EMR',
-        kind: 'Client engagement',
-        body: 'Electronic medical record for RSIA Gladiool, delivered through Gantha Studio. Bima installed the on-premises Debian server at the hospital and still operates it, and he leads the EMR work across backend, frontend, Kubernetes, and Argo CD.',
-        href: `${base}#clients`,
-    },
-    {
         name: 'Konter HQ',
         kind: 'Client engagement',
         body: 'Multi-branch point-of-sale and operations system for Hamstore Cell & Service, built as a NestJS modular monolith with a React frontend and PostgreSQL.',
         href: `${base}#clients`,
     },
     {
-        name: 'Relwatch',
+        name: 'RelWatch',
         kind: 'Product',
-        body: 'Indonesian railway tracking app and community hunting gallery covering 2,210+ trains and 525 stations from GAPEKA 2026. Bima architected and built the Relwatch core engine, backend, and Android app at IgnitronDev alongside Emmanuel (UI/UX).',
+        body: 'Indonesian railway tracking app and community hunting gallery using position estimates based on GAPEKA 2026. Bima architected and built the RelWatch core engine, backend, and Android app at IgnitronDev alongside Emmanuel (UI/UX).',
         href: `${base}products/relwatch/`,
     },
     {
@@ -75,7 +69,7 @@ const work = [
 // Google expects ISO 8601 DateTime values here. dateModified should only
 // change when the profile content itself is edited.
 const profileCreated = '2026-10-15T00:00:00+07:00';
-const profileModified = '2026-11-26T00:00:00+07:00';
+const profileModified = '2026-12-12T00:00:00+07:00';
 
 const schema = [
     {
@@ -119,27 +113,6 @@ const schema = [
                 },
             },
             {
-                '@type': 'Organization',
-                '@id': `${site}/#organization`,
-                name: 'IgnitronDev',
-                url: `${site}/`,
-                logo: `${site}/images/ignitron.png`,
-                foundingDate: '2019',
-                founder: { '@id': `${site}/#bima` },
-                parentOrganization: { '@id': `${site}/#company` },
-            },
-            {
-                '@type': 'Organization',
-                '@id': `${site}/#company`,
-                name: 'PT Ignitron Infrastruktur Teknologi',
-                legalName: 'PT Ignitron Infrastruktur Teknologi',
-                foundingDate: '2026-12-01',
-                identifier: { '@type': 'PropertyValue', propertyID: 'NIB', value: '0212260105306' },
-                address: { '@type': 'PostalAddress', addressLocality: 'Boyolali', addressCountry: 'ID' },
-                founder: { '@id': `${site}/#bima` },
-                brand: { '@id': `${site}/#organization` },
-            },
-            {
                 '@type': 'MusicPlaylist',
                 '@id': `${pageURL}#youtube-playlist`,
                 name: 'Atmospheric Phonk Wave — 夜のドリフト',
@@ -166,9 +139,9 @@ const schema = [
 ---
 
 <BaseLayout
-    title="Bima Adam Nugraha — Founder of IgnitronDev, Creator of Relwatch & Beatz Bimz"
-    description="Bima Adam Nugraha is the founder and CEO of IgnitronDev, creator of Relwatch and its GAPEKA 2026 core engine, software engineer, and former atmospheric phonk producer known as Beatz Bimz."
-    keywords="Bima Adam Nugraha, pembuat Relwatch, pembuat engine core Relwatch, Beatz Bimz, IgnitronDev founder, Relwatch, software engineer, atmospheric phonk playlist, YouTube Music"
+    title="Bima Adam Nugraha — Founder of IgnitronDev, Creator of RelWatch & Beatz Bimz"
+    description="Bima Adam Nugraha is the founder and CEO of IgnitronDev, creator of RelWatch and its GAPEKA 2026 core engine, software engineer, and former atmospheric phonk producer known as Beatz Bimz."
+    keywords="Bima Adam Nugraha, pembuat RelWatch, pembuat engine core RelWatch, Beatz Bimz, IgnitronDev founder, RelWatch, software engineer, atmospheric phonk playlist, YouTube Music"
     canonical={pageURL}
     ogImageAlt="Bima Adam Nugraha"
     schema={schema}
@@ -188,7 +161,7 @@ const schema = [
                 <div class="profile-main">
                     <section class="profile-block" aria-labelledby="profile-summary">
                         <h2 id="profile-summary">Summary</h2>
-                        <p><strong>Bima Adam Nugraha</strong> is the founder and CEO of <a href={base}>IgnitronDev</a>, an independent engineering studio founded in 2019 that builds software systems, cloud infrastructure, and focused technical products. Since December 2026, IgnitronDev has been operated by PT Ignitron Infrastruktur Teknologi.</p>
+                        <p><strong>Bima Adam Nugraha</strong> is the founder and CEO of <a href={base}>IgnitronDev</a>, an independent technology brand established in 2019 that builds software systems, cloud infrastructure, and focused technical products. Since December 2026, IgnitronDev has been operated by PT Ignitron Infrastruktur Teknologi.</p>
                         <p>Before software, Bima produced atmospheric phonk and instrumental music from 2017 to 2021 under the name <strong>Beatz Bimz</strong>. He is still a devoted listener of atmospheric phonk, phonk wave, and nightdrive music, and credits music production for the patience and attention to detail he brings to engineering.</p>
                     </section>
 

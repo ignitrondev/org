@@ -1,4 +1,5 @@
 ---
+import { products as productSchemas } from '../../data/schema.json';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
@@ -31,7 +32,7 @@ const schema: object[] = [
         url: pageURL,
         name: title,
         description: product.summary.en,
-        about: { '@id': product.schemaId },
+        mainEntity: productSchemas.find(item => item['@id'] === product.schemaId),
         isPartOf: { '@id': 'https://ignitrondev.space/#website' },
     },
     ...(product.faqs?.length
@@ -70,7 +71,7 @@ const schema: object[] = [
                     <a href={`${base}products/`}><C en="Products" id="Produk" zh="产品" /></a>
                 </p>
                 <h1>{product.name}</h1>
-                <p class="product-status"><span class:list={['work-status', { live: product.status !== 'alpha' }]}><i></i>{product.statusLabel}</span><span>{product.eyebrow}</span></p>
+                <p class="product-status">{product.statusLabel && <span class:list={['work-status', { live: product.status !== 'alpha' }]}><i></i>{product.statusLabel}</span>}<span>{product.eyebrow}</span></p>
                 <p><C en={product.summary.en} id={product.summary.id} zh={product.summary.zh} /></p>
                 <div class="product-actions">
                     {product.links.map((link, index) => (

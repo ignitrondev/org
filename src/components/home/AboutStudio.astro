@@ -1,15 +1,37 @@
 ---
 import C from '../C.astro';
 
-const focus = [
-    'Software architecture',
-    'Backend & distributed systems',
-    'Cloud & DevOps',
-    'Data infrastructure',
-    'Networking & edge systems',
-    'AI infrastructure',
-    'Developer tools',
-    'Internal & operational systems',
+const mission = [
+    {
+        id: 'Mengembangkan produk perangkat lunak dan perangkat keras yang inovatif, andal, dan bermanfaat.',
+        en: 'Develop innovative, reliable, and useful software and hardware products.',
+        zh: '开发创新、可靠且实用的软硬件产品。',
+    },
+    {
+        id: 'Membangun dan mengelola infrastruktur teknologi yang aman, efisien, dan berkelanjutan.',
+        en: 'Build and manage secure, efficient, and sustainable technology infrastructure.',
+        zh: '建设和管理安全、高效、可持续的技术基础设施。',
+    },
+    {
+        id: 'Melaksanakan riset dan pengembangan di bidang core systems, embedded systems, telekomunikasi, sensor, dan pemrosesan sinyal.',
+        en: 'Conduct research and development in core systems, embedded systems, telecommunications, sensors, and signal processing.',
+        zh: '开展核心系统、嵌入式系统、电信、传感器和信号处理领域的研发工作。',
+    },
+    {
+        id: 'Membangun kemandirian teknologi melalui pengembangan sistem dan engine sendiri.',
+        en: 'Build technological independence by developing our own systems and engines.',
+        zh: '通过自主开发系统和引擎，实现技术自主。',
+    },
+    {
+        id: 'Menjalin kerja sama bisnis profesional dan berkelanjutan dengan pelanggan serta mitra.',
+        en: 'Build lasting, professional business relationships with customers and partners.',
+        zh: '与客户及合作伙伴建立专业、持久的商业合作关系。',
+    },
+    {
+        id: 'Mengembangkan teknologi yang memberikan manfaat nyata bagi masyarakat dan industri.',
+        en: 'Develop technology that delivers tangible benefits to society and industry.',
+        zh: '开发为社会和产业带来切实效益的技术。',
+    },
 ];
 
 const steps = [
@@ -50,25 +72,32 @@ const steps = [
 
 <section class="section about" id="approach">
     <div class="container">
-        <div class="about-grid">
-            <div class="about-statement">
-                <p class="sec-kicker"><b>[03]</b><C en="About IgnitronDev" id="Tentang IgnitronDev" zh="关于 IgnitronDev" /></p>
-                <h2 class="sec-title"><C en="Building systems" id="Membangun sistem" zh="构建长久运行的" /><br /><span class="text-gradient"><C en="for the long run." id="untuk jangka panjang." zh="技术系统。" /></span></h2>
-                <p><C en="IgnitronDev is the engineering brand operated by PT Ignitron Infrastruktur Teknologi. We develop and run our own products, deliver systems for clients, and study how local data infrastructure can improve the products people rely on." id="IgnitronDev adalah brand engineering yang dikelola PT Ignitron Infrastruktur Teknologi. Kami mengembangkan dan mengoperasikan produk sendiri, membangun sistem untuk klien, serta meriset bagaimana infrastruktur data lokal bisa memperbaiki produk yang dipakai orang." zh="IgnitronDev 是 PT Ignitron Infrastruktur Teknologi 运营的工程品牌。我们开发并运营自有产品，为客户交付系统，并研究本地数据基础设施如何改善人们依赖的产品。" /></p>
-                <a href="/about/bima/" class="about-founder">
-                    <span class="about-founder-mark">BA</span>
-                    <div><strong>Bima Adam Nugraha</strong><span>Founder &amp; CEO · Beatz Bimz</span></div>
-                    <span class="about-founder-arrow" aria-hidden="true">→</span>
-                </a>
+        <div class="sec-head" id="company">
+            <div>
+                <p class="sec-kicker"><b>[03]</b><C en="Company profile" id="Profil perusahaan" zh="公司简介" /></p>
+                <h2 class="sec-title">PT Ignitron Infrastruktur Teknologi</h2>
+                <p class="tagline" lang="en">Built from curiosity, driven by engineering.</p>
+                <a class="btn btn-outline profile-link" href="/profil/"><C en="Company details" id="Profil lengkap" zh="公司详情" /> →</a>
             </div>
+            <p class="sec-lede"><C en="IgnitronDev is the brand of PT Ignitron Infrastruktur Teknologi, an independent Indonesian technology company focused on software engineering, infrastructure management, and research & development. We build our own products and work with organizations to develop and operate their systems." id="IgnitronDev adalah merek PT Ignitron Infrastruktur Teknologi, perusahaan teknologi independen di Indonesia yang berfokus pada rekayasa perangkat lunak, pengelolaan infrastruktur, serta riset dan pengembangan. Kami membangun produk sendiri dan membantu organisasi mengembangkan serta mengoperasikan sistem mereka." zh="IgnitronDev 是印度尼西亚独立科技公司 PT Ignitron Infrastruktur Teknologi 旗下的品牌，专注于软件工程、基础设施管理及研发。我们开发自有产品，并与各类组织合作开发和运营系统。" /></p>
+        </div>
 
-            <div class="about-focus">
-                <p class="about-focus-label"><span>OUR FOCUS</span><span>08</span></p>
-                <ul class="focus-grid">
-                    {focus.map((item, i) => (
-                        <li><span>{String(i + 1).padStart(2, '0')}</span>{item}</li>
-                    ))}
-                </ul>
+        <div class="vision-mission">
+            <div>
+                <h3><C en="Vision" id="Visi" zh="愿景" /></h3>
+                <p class="vision">
+                    <C
+                        id="Menjadi perusahaan teknologi independen yang mampu mengembangkan, membangun, dan mengoperasikan sistem, produk, serta infrastruktur teknologi secara mandiri melalui rekayasa dan inovasi berkelanjutan."
+                        en="To become an independent technology company with the in-house expertise to develop, build, and operate systems, products, and technology infrastructure through engineering and continuous innovation."
+                        zh="通过工程实践与持续创新，成为一家能够自主研发、构建和运营系统、产品及技术基础设施的独立科技公司。"
+                    />
+                </p>
+            </div>
+            <div>
+                <h3><C en="Mission" id="Misi" zh="使命" /></h3>
+                <ol class="mission">
+                    {mission.map((item) => <li><C {...item} /></li>)}
+                </ol>
             </div>
         </div>
 
@@ -85,110 +114,47 @@ const steps = [
 </section>
 
 <style>
-    .about-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-        gap: 96px;
-        align-items: start;
-    }
-
-    .about-statement > p:not(.sec-kicker) {
-        margin-top: 28px;
-        max-width: 540px;
-        color: var(--text-2);
-        font-size: 17px;
-        line-height: 1.75;
-    }
-
-    .about-founder {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin-top: 36px;
-        padding-top: 24px;
-        border-top: 1px solid var(--line);
-        max-width: 540px;
-    }
-
-    .about-founder-arrow {
-        margin-left: auto;
-        color: var(--text-3);
-        transition: transform var(--transition-base), color var(--transition-fast);
-    }
-
-    .about-founder:hover .about-founder-arrow {
+    .profile-link { margin-top: 20px; }
+    .tagline {
+        margin-top: 18px;
         color: var(--accent);
-        transform: translateX(4px);
+        font-size: clamp(16px, 1.5vw, 19px);
     }
 
-    .about-founder-mark {
-        width: 40px;
-        height: 40px;
+    .vision-mission {
         display: grid;
-        place-items: center;
-        border: 1px solid var(--accent-line);
-        background: var(--accent-soft);
-        color: var(--accent);
-        font: 600 12px/1 var(--font-mono);
-    }
-
-    .about-founder strong,
-    .about-founder div span {
-        display: block;
-    }
-
-    .about-founder strong {
-        font-size: 15px;
-        font-weight: 600;
-    }
-
-    .about-founder div span {
-        color: var(--text-3);
-        font: 400 11px/1.6 var(--font-mono);
-        letter-spacing: 0.06em;
-    }
-
-    .about-focus {
+        grid-template-columns: 2fr 3fr;
+        gap: clamp(40px, 7vw, 96px);
         border-top: 1px solid var(--line-strong);
+        padding-top: 40px;
     }
 
-    .about-focus-label {
-        display: flex;
-        justify-content: space-between;
-        padding: 16px 0;
-        color: var(--text-3);
-        font: 500 10px/1 var(--font-mono);
-        letter-spacing: 0.12em;
+    .vision-mission h3 {
+        margin-bottom: 20px;
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: -.04em;
     }
 
-    .focus-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+    .vision {
+        font-size: clamp(19px, 1.7vw, 23px);
+        line-height: 1.55;
+        letter-spacing: -.02em;
+    }
+
+    .mission {
+        list-style: decimal-leading-zero;
+        padding-left: 2em;
+        color: var(--text-2);
+        line-height: 1.7;
+    }
+
+    .mission li { padding-left: 10px; }
+    .mission li::marker { color: var(--accent); font: 500 13px var(--font-mono); }
+    .mission li + li {
+        margin-top: 16px;
+        padding-top: 16px;
         border-top: 1px solid var(--line);
-        border-left: 1px solid var(--line);
-    }
-
-    .focus-grid li {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        min-height: 68px;
-        padding: 16px 18px;
-        border-right: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        color: var(--text);
-        font-size: 14px;
-        line-height: 1.35;
-        transition: background-color var(--transition-fast);
-    }
-
-    .focus-grid li:hover {
-        background: var(--bg-raised);
-    }
-
-    .focus-grid li span {
-        color: var(--text-4);
-        font: 500 10px/1 var(--font-mono);
     }
 
     /* Process pipeline */
@@ -221,7 +187,7 @@ const steps = [
     }
 
     .process-index {
-        color: var(--text-4);
+        color: var(--text-3);
         font: 500 10px/1 var(--font-mono);
         letter-spacing: 0.12em;
     }
@@ -240,21 +206,8 @@ const steps = [
         line-height: 1.65;
     }
 
-    @media (max-width: 1000px) {
-        .about-grid {
-            grid-template-columns: 1fr;
-            gap: 64px;
-        }
-    }
-
     @media (max-width: 768px) {
-        .focus-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .focus-grid li {
-            min-height: 56px;
-        }
+        .vision-mission { grid-template-columns: 1fr; }
 
         .process {
             grid-template-columns: 1fr 1fr;
